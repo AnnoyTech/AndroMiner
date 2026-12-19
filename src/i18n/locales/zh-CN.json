@@ -90,7 +90,6 @@
     "browserPreview": "浏览器预览",
     "continue": "继续设置",
     "intro": "首次运行前，设备上报的硬件与电源读数。",
-    "local": "本地检查",
     "memory": "内存",
     "memoryBad": "可用内存太少，无法安全地进行原生挖矿。",
     "memoryGood": "内存容量由设备上报，实际分配给挖矿程序时仍可能失败。",
@@ -115,7 +114,30 @@
     "threadsDetected": "检测到 {count} 个",
     "threadsGood": "余量充足，可使用均衡或性能方案。",
     "threadsLow": "请使用省电方案，或自定义较少的线程数。",
-    "title": "设备检查"
+    "title": "设备检查",
+    "groupRequired": "Required to mine",
+    "groupNow": "Right now",
+    "groupNowHint": "Conditions change. These are checked again before every start.",
+    "groupEngine": "Mining engine",
+    "groupBackground": "Background running",
+    "statusPass": "Good",
+    "statusWarn": "Check",
+    "statusFail": "Blocked",
+    "statusUnknown": "Unknown",
+    "architecture": "CPU architecture: {abi}",
+    "engineWeb": "Engine details are available in the Android app.",
+    "engineStatus_supported": "Supported",
+    "engineStatus_experimental": "Experimental",
+    "engineStatus_unsupported": "Unsupported",
+    "engineNoAbi": "This engine does not support your CPU architecture. Pick another engine or device.",
+    "engineInstalled": "Installed and ready.",
+    "engineNotInstalled": "Not installed yet. You can download it before your first run.",
+    "bgIntro": "AndroMiner cannot verify these settings, so they are not part of the pass/fail result. For long or screen-off sessions, set them once.",
+    "bgBatteryTitle": "Battery: allow unrestricted background use",
+    "bgBatteryBody": "In Android settings, open App info > Battery for AndroMiner and choose Unrestricted. Otherwise Android may stop mining when the screen is off.",
+    "bgNotifyTitle": "Notifications: allow",
+    "bgNotifyBody": "Mining runs as a foreground service. Its notification shows status and a Stop button, so keep notifications on.",
+    "bgLimits": "Some manufacturers add extra restrictions, and Android can still stop background apps. Continuous operation cannot be guaranteed."
   },
   "common": {
     "cancel": "取消",
@@ -193,7 +215,13 @@
     "workerName": "矿工名称",
     "workerThreads": "工作线程",
     "advanced": "高级",
-    "limitOff": "已关闭"
+    "limitOff": "已关闭",
+    "cpuLoad": "Using {percent}% of your CPU threads",
+    "impactLight": "Light load: stays cool and barely touches the battery. Best for leaving it running.",
+    "impactModerate": "Moderate load: a good balance for AFK mining.",
+    "impactHeavy": "Heavy load: highest hashrate, but the phone runs hot and drains faster. Keep it charging and ventilated.",
+    "protectionSummary": "Temperature limit: {temp} · Battery floor: {battery}",
+    "poolAdvanced": "Advanced connection"
   },
   "controls": {
     "group": "挖矿控制",
@@ -260,7 +288,12 @@
     "checkAdded": "已添加",
     "checkRequired": "必填",
     "checkConnected": "已连接",
-    "limitValue": "上限 {value}"
+    "limitValue": "上限 {value}",
+    "glanceTitle": "Last 24 hours",
+    "glanceTime": "Mining time",
+    "glanceShares": "Accepted shares",
+    "glanceSpeed": "Avg speed",
+    "glanceLastRun": "Last run: {reason}"
   },
   "engine": {
     "title": "挖矿引擎",
@@ -440,7 +473,8 @@
     "tlsHint": "支持加密矿池",
     "engines": "挖矿引擎",
     "confirmOne": "下载 {engine}",
-    "confirmAll": "下载全部引擎（{count}）"
+    "confirmAll": "下载全部引擎（{count}）",
+    "recommended": "Recommended"
   },
   "guard": {
     "battery": "电量已低于设定下限（{threshold}%）。请先给手机充电再继续。",
@@ -574,7 +608,11 @@
     "pool": "矿池",
     "rangeLabel": "时间范围",
     "sessionHistory": "会话历史",
-    "filters": "筛选"
+    "filters": "筛选",
+    "bestRun": "Best run",
+    "bestRunNote": "Highest average of a single run",
+    "estHashes": "Est. hashes",
+    "estHashesNote": "Average speed × time, not a miner count"
   },
   "metric": {
     "battery": "电池",
@@ -833,7 +871,16 @@
     "safeTitle": "更安全的起步方式",
     "thermalBody": "持续高温可能损坏电池、屏幕、存储或主板。",
     "thermalTitle": "热应力",
-    "title": "开始挖矿之前"
+    "title": "开始挖矿之前",
+    "levelHigh": "High risk",
+    "levelMedium": "Medium",
+    "levelNote": "Good to know",
+    "longTitle": "Long runs",
+    "longBody": "Wear adds up over hours and days. Set a session limit instead of leaving it running unattended.",
+    "unsupportedTitle": "Unsupported devices",
+    "unsupportedBody": "Unsupported or very old devices can crash, freeze or reboot under sustained load.",
+    "backgroundTitle": "Background limits",
+    "backgroundBody": "Android may stop or slow mining when the screen is off. This depends on your device and cannot be guaranteed."
   },
   "run": {
     "acceptedCount": "已接受 {count}",
@@ -982,7 +1029,11 @@
     "pool": "矿池",
     "tempLimit": "温度上限",
     "threads": "CPU 线程",
-    "title": "准备好开始挖矿了吗？"
+    "title": "准备好开始挖矿了吗？",
+    "heatPoint": "Heat: the CPU runs at sustained load. Stop if the phone is too hot to hold.",
+    "batteryPoint": "Battery: constant load and charging heat wear the battery faster.",
+    "longRunPoint": "Long runs: results do not improve with time, but wear does. Set a session limit for unattended runs.",
+    "backgroundPoint": "Background: Android may pause or stop mining when the screen is off, depending on your battery settings."
   },
   "state": {
     "error": "出错",
@@ -1097,5 +1148,45 @@
     "shareFailed": "无法发送结果。请检查网络后重试。",
     "shareRejected": "服务未接受此结果。",
     "noService": "此版本未配置统计服务，结果仅保存在这部手机上。"
+  },
+  "welcome": {
+    "title": "Welcome to AndroMiner",
+    "intro": "Mine real crypto on your Android phone, then let it run while you do something else.",
+    "cpuTitle": "Built for phone CPUs",
+    "cpuBody": "A native ARM64 engine with thread and core controls tuned to your device.",
+    "safeTitle": "Safety limits on by default",
+    "safeBody": "Temperature and battery protection stop mining before your phone suffers.",
+    "afkTitle": "Made to run in the background",
+    "afkBody": "Check progress at a glance, or leave it. Mining continues with the screen off on devices that allow it.",
+    "privateTitle": "Your wallet stays yours",
+    "privateBody": "No account. Wallets, pools and logs never leave your phone.",
+    "stats": "AndroMiner shares anonymous usage statistics (a random ID, app and Android version, mining totals). You can switch this off any time in Settings.",
+    "start": "Get started"
+  },
+  "licenses": {
+    "back": "返回",
+    "group": {
+      "app": "AndroMiner",
+      "engines": "挖矿引擎",
+      "linked": "链接进引擎的库",
+      "bundled": "随引擎打包的源码",
+      "android": "Android 应用",
+      "ui": "界面"
+    },
+    "intro": "AndroMiner 自身代码采用 MIT 许可证。挖矿引擎是独立的 GPL-3.0-or-later 程序。每一项都链接到其上游许可证，完整文本随应用一同提供。",
+    "loadFailed": "无法加载此许可证文本。",
+    "loading": "正在加载…",
+    "note": {
+      "engine": "独立程序，作为单独进程运行。",
+      "tlsOnly": "仅限 TLS 版本。",
+      "xlarigOnly": "仅限 XLArig。"
+    },
+    "offline": "完整文本（离线）",
+    "offlineBody": "完整的许可证文本内置于应用中，无需联网即可打开。",
+    "sourceBody": "按照 GPL 的要求，每个版本都会附带引擎的确切源代码、补丁和构建脚本。",
+    "sourceLink": "引擎源代码与版本发布",
+    "title": "开源许可证",
+    "view": "查看许可证",
+    "viewNamed": "查看 {name} 的许可证"
   }
 }

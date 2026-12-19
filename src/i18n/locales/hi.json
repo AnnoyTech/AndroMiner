@@ -90,7 +90,6 @@
     "browserPreview": "ब्राउज़र प्रीव्यू",
     "continue": "सेटअप पर जारी रखें",
     "intro": "आपके पहले रन से पहले बताई गई हार्डवेयर और पावर रीडिंग।",
-    "local": "लोकल जाँच",
     "memory": "मेमोरी",
     "memoryBad": "सुरक्षित नेटिव माइनिंग के लिए उपलब्ध मेमोरी बहुत कम है।",
     "memoryGood": "मेमोरी क्षमता डिवाइस बताता है; माइनर का असल आवंटन फिर भी विफल हो सकता है।",
@@ -115,7 +114,30 @@
     "threadsDetected": "{count} मिले",
     "threadsGood": "संतुलित या परफ़ॉर्मेंस प्रोफ़ाइल के लिए पर्याप्त गुंजाइश।",
     "threadsLow": "बैटरी सेवर या कम कस्टम थ्रेड संख्या इस्तेमाल करें।",
-    "title": "डिवाइस जाँच"
+    "title": "डिवाइस जाँच",
+    "groupRequired": "Required to mine",
+    "groupNow": "Right now",
+    "groupNowHint": "Conditions change. These are checked again before every start.",
+    "groupEngine": "Mining engine",
+    "groupBackground": "Background running",
+    "statusPass": "Good",
+    "statusWarn": "Check",
+    "statusFail": "Blocked",
+    "statusUnknown": "Unknown",
+    "architecture": "CPU architecture: {abi}",
+    "engineWeb": "Engine details are available in the Android app.",
+    "engineStatus_supported": "Supported",
+    "engineStatus_experimental": "Experimental",
+    "engineStatus_unsupported": "Unsupported",
+    "engineNoAbi": "This engine does not support your CPU architecture. Pick another engine or device.",
+    "engineInstalled": "Installed and ready.",
+    "engineNotInstalled": "Not installed yet. You can download it before your first run.",
+    "bgIntro": "AndroMiner cannot verify these settings, so they are not part of the pass/fail result. For long or screen-off sessions, set them once.",
+    "bgBatteryTitle": "Battery: allow unrestricted background use",
+    "bgBatteryBody": "In Android settings, open App info > Battery for AndroMiner and choose Unrestricted. Otherwise Android may stop mining when the screen is off.",
+    "bgNotifyTitle": "Notifications: allow",
+    "bgNotifyBody": "Mining runs as a foreground service. Its notification shows status and a Stop button, so keep notifications on.",
+    "bgLimits": "Some manufacturers add extra restrictions, and Android can still stop background apps. Continuous operation cannot be guaranteed."
   },
   "common": {
     "cancel": "रद्द करें",
@@ -193,7 +215,13 @@
     "workerName": "वर्कर का नाम",
     "workerThreads": "वर्कर थ्रेड",
     "advanced": "उन्नत",
-    "limitOff": "बंद"
+    "limitOff": "बंद",
+    "cpuLoad": "Using {percent}% of your CPU threads",
+    "impactLight": "Light load: stays cool and barely touches the battery. Best for leaving it running.",
+    "impactModerate": "Moderate load: a good balance for AFK mining.",
+    "impactHeavy": "Heavy load: highest hashrate, but the phone runs hot and drains faster. Keep it charging and ventilated.",
+    "protectionSummary": "Temperature limit: {temp} · Battery floor: {battery}",
+    "poolAdvanced": "Advanced connection"
   },
   "controls": {
     "group": "माइनिंग नियंत्रण",
@@ -260,7 +288,12 @@
     "checkAdded": "जोड़ा गया",
     "checkRequired": "ज़रूरी",
     "checkConnected": "जुड़ा हुआ",
-    "limitValue": "सीमा {value}"
+    "limitValue": "सीमा {value}",
+    "glanceTitle": "Last 24 hours",
+    "glanceTime": "Mining time",
+    "glanceShares": "Accepted shares",
+    "glanceSpeed": "Avg speed",
+    "glanceLastRun": "Last run: {reason}"
   },
   "engine": {
     "title": "माइनिंग इंजन",
@@ -440,7 +473,8 @@
     "tlsHint": "एन्क्रिप्टेड पूल समर्थित हैं",
     "engines": "माइनिंग इंजन",
     "confirmOne": "{engine} डाउनलोड करें",
-    "confirmAll": "सभी इंजन डाउनलोड करें ({count})"
+    "confirmAll": "सभी इंजन डाउनलोड करें ({count})",
+    "recommended": "Recommended"
   },
   "guard": {
     "battery": "बैटरी तय सीमा ({threshold}%) से नीचे चली गई। जारी रखने से पहले फ़ोन चार्ज करें।",
@@ -574,7 +608,11 @@
     "pool": "पूल",
     "rangeLabel": "समय सीमा",
     "sessionHistory": "सेशन इतिहास",
-    "filters": "फ़िल्टर"
+    "filters": "फ़िल्टर",
+    "bestRun": "Best run",
+    "bestRunNote": "Highest average of a single run",
+    "estHashes": "Est. hashes",
+    "estHashesNote": "Average speed × time, not a miner count"
   },
   "metric": {
     "battery": "बैटरी",
@@ -833,7 +871,16 @@
     "safeTitle": "एक ज़्यादा सुरक्षित शुरुआत",
     "thermalBody": "लगातार गर्मी बैटरी, स्क्रीन, स्टोरेज या मेनबोर्ड को नुकसान पहुँचा सकती है।",
     "thermalTitle": "थर्मल तनाव",
-    "title": "माइनिंग से पहले"
+    "title": "माइनिंग से पहले",
+    "levelHigh": "High risk",
+    "levelMedium": "Medium",
+    "levelNote": "Good to know",
+    "longTitle": "Long runs",
+    "longBody": "Wear adds up over hours and days. Set a session limit instead of leaving it running unattended.",
+    "unsupportedTitle": "Unsupported devices",
+    "unsupportedBody": "Unsupported or very old devices can crash, freeze or reboot under sustained load.",
+    "backgroundTitle": "Background limits",
+    "backgroundBody": "Android may stop or slow mining when the screen is off. This depends on your device and cannot be guaranteed."
   },
   "run": {
     "acceptedCount": "{count} स्वीकृत",
@@ -982,7 +1029,11 @@
     "pool": "पूल",
     "tempLimit": "तापमान सीमा",
     "threads": "CPU थ्रेड",
-    "title": "माइनिंग शुरू करने के लिए तैयार हैं?"
+    "title": "माइनिंग शुरू करने के लिए तैयार हैं?",
+    "heatPoint": "Heat: the CPU runs at sustained load. Stop if the phone is too hot to hold.",
+    "batteryPoint": "Battery: constant load and charging heat wear the battery faster.",
+    "longRunPoint": "Long runs: results do not improve with time, but wear does. Set a session limit for unattended runs.",
+    "backgroundPoint": "Background: Android may pause or stop mining when the screen is off, depending on your battery settings."
   },
   "state": {
     "error": "त्रुटि",
@@ -1097,5 +1148,45 @@
     "shareFailed": "परिणाम नहीं भेजा जा सका। कनेक्शन जाँचें और फिर कोशिश करें।",
     "shareRejected": "सेवा ने यह परिणाम स्वीकार नहीं किया।",
     "noService": "इस बिल्ड में कोई आँकड़ा सेवा कॉन्फ़िगर नहीं है, इसलिए परिणाम इसी फ़ोन पर रहते हैं।"
+  },
+  "welcome": {
+    "title": "Welcome to AndroMiner",
+    "intro": "Mine real crypto on your Android phone, then let it run while you do something else.",
+    "cpuTitle": "Built for phone CPUs",
+    "cpuBody": "A native ARM64 engine with thread and core controls tuned to your device.",
+    "safeTitle": "Safety limits on by default",
+    "safeBody": "Temperature and battery protection stop mining before your phone suffers.",
+    "afkTitle": "Made to run in the background",
+    "afkBody": "Check progress at a glance, or leave it. Mining continues with the screen off on devices that allow it.",
+    "privateTitle": "Your wallet stays yours",
+    "privateBody": "No account. Wallets, pools and logs never leave your phone.",
+    "stats": "AndroMiner shares anonymous usage statistics (a random ID, app and Android version, mining totals). You can switch this off any time in Settings.",
+    "start": "Get started"
+  },
+  "licenses": {
+    "back": "वापस",
+    "group": {
+      "app": "AndroMiner",
+      "engines": "माइनिंग इंजन",
+      "linked": "इंजनों में लिंक किए गए",
+      "bundled": "इंजनों के साथ बंडल सोर्स",
+      "android": "Android ऐप",
+      "ui": "इंटरफ़ेस"
+    },
+    "intro": "AndroMiner का अपना कोड MIT लाइसेंस के अंतर्गत है। माइनिंग इंजन अलग GPL-3.0-or-later प्रोग्राम हैं। हर प्रविष्टि अपने मूल लाइसेंस से जुड़ती है, और पूरे टेक्स्ट ऐप के साथ शामिल हैं।",
+    "loadFailed": "यह लाइसेंस टेक्स्ट लोड नहीं हो सका।",
+    "loading": "लोड हो रहा है…",
+    "note": {
+      "engine": "अलग प्रोग्राम; अपनी प्रक्रिया के रूप में चलता है।",
+      "tlsOnly": "केवल TLS बिल्ड।",
+      "xlarigOnly": "केवल XLArig।"
+    },
+    "offline": "पूरे टेक्स्ट (ऑफ़लाइन)",
+    "offlineBody": "पूरे लाइसेंस टेक्स्ट ऐप के अंदर ही हैं और इंटरनेट के बिना खुलते हैं।",
+    "sourceBody": "GPL की आवश्यकता के अनुसार हर रिलीज़ के साथ इंजन का सटीक सोर्स, पैच और बिल्ड स्क्रिप्ट जुड़ी होती हैं।",
+    "sourceLink": "इंजन सोर्स और रिलीज़",
+    "title": "ओपन सोर्स लाइसेंस",
+    "view": "लाइसेंस देखें",
+    "viewNamed": "{name} का लाइसेंस देखें"
   }
 }

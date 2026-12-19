@@ -90,7 +90,6 @@
     "browserPreview": "Pratinjau peramban",
     "continue": "Lanjut ke pengaturan",
     "intro": "Pembacaan perangkat keras dan daya sebelum sesi pertama Anda.",
-    "local": "Pemeriksaan lokal",
     "memory": "Memori",
     "memoryBad": "Memori yang tersedia terlalu sedikit untuk penambangan native yang aman.",
     "memoryGood": "Kapasitas memori dilaporkan oleh perangkat; alokasi penambang yang sebenarnya masih bisa gagal.",
@@ -115,7 +114,30 @@
     "threadsDetected": "{count} terdeteksi",
     "threadsGood": "Cukup ruang untuk profil seimbang atau performa.",
     "threadsLow": "Gunakan Hemat Baterai atau jumlah thread kustom yang rendah.",
-    "title": "Pemeriksaan perangkat"
+    "title": "Pemeriksaan perangkat",
+    "groupRequired": "Required to mine",
+    "groupNow": "Right now",
+    "groupNowHint": "Conditions change. These are checked again before every start.",
+    "groupEngine": "Mining engine",
+    "groupBackground": "Background running",
+    "statusPass": "Good",
+    "statusWarn": "Check",
+    "statusFail": "Blocked",
+    "statusUnknown": "Unknown",
+    "architecture": "CPU architecture: {abi}",
+    "engineWeb": "Engine details are available in the Android app.",
+    "engineStatus_supported": "Supported",
+    "engineStatus_experimental": "Experimental",
+    "engineStatus_unsupported": "Unsupported",
+    "engineNoAbi": "This engine does not support your CPU architecture. Pick another engine or device.",
+    "engineInstalled": "Installed and ready.",
+    "engineNotInstalled": "Not installed yet. You can download it before your first run.",
+    "bgIntro": "AndroMiner cannot verify these settings, so they are not part of the pass/fail result. For long or screen-off sessions, set them once.",
+    "bgBatteryTitle": "Battery: allow unrestricted background use",
+    "bgBatteryBody": "In Android settings, open App info > Battery for AndroMiner and choose Unrestricted. Otherwise Android may stop mining when the screen is off.",
+    "bgNotifyTitle": "Notifications: allow",
+    "bgNotifyBody": "Mining runs as a foreground service. Its notification shows status and a Stop button, so keep notifications on.",
+    "bgLimits": "Some manufacturers add extra restrictions, and Android can still stop background apps. Continuous operation cannot be guaranteed."
   },
   "common": {
     "cancel": "Batal",
@@ -193,7 +215,13 @@
     "workerName": "Nama worker",
     "workerThreads": "thread worker",
     "advanced": "Lanjutan",
-    "limitOff": "Nonaktif"
+    "limitOff": "Nonaktif",
+    "cpuLoad": "Using {percent}% of your CPU threads",
+    "impactLight": "Light load: stays cool and barely touches the battery. Best for leaving it running.",
+    "impactModerate": "Moderate load: a good balance for AFK mining.",
+    "impactHeavy": "Heavy load: highest hashrate, but the phone runs hot and drains faster. Keep it charging and ventilated.",
+    "protectionSummary": "Temperature limit: {temp} · Battery floor: {battery}",
+    "poolAdvanced": "Advanced connection"
   },
   "controls": {
     "group": "Kontrol penambangan",
@@ -260,7 +288,12 @@
     "checkAdded": "Ditambahkan",
     "checkRequired": "Wajib",
     "checkConnected": "Terhubung",
-    "limitValue": "batas {value}"
+    "limitValue": "batas {value}",
+    "glanceTitle": "Last 24 hours",
+    "glanceTime": "Mining time",
+    "glanceShares": "Accepted shares",
+    "glanceSpeed": "Avg speed",
+    "glanceLastRun": "Last run: {reason}"
   },
   "engine": {
     "title": "Mesin penambangan",
@@ -440,7 +473,8 @@
     "tlsHint": "Mendukung pool terenkripsi",
     "engines": "mesin penambangan",
     "confirmOne": "Unduh {engine}",
-    "confirmAll": "Unduh semua mesin ({count})"
+    "confirmAll": "Unduh semua mesin ({count})",
+    "recommended": "Recommended"
   },
   "guard": {
     "battery": "Baterai turun di bawah batas yang dikonfigurasi ({threshold}%). Isi daya ponsel sebelum melanjutkan.",
@@ -574,7 +608,11 @@
     "pool": "Pool",
     "rangeLabel": "Rentang waktu",
     "sessionHistory": "Riwayat sesi",
-    "filters": "Filter"
+    "filters": "Filter",
+    "bestRun": "Best run",
+    "bestRunNote": "Highest average of a single run",
+    "estHashes": "Est. hashes",
+    "estHashesNote": "Average speed × time, not a miner count"
   },
   "metric": {
     "battery": "Baterai",
@@ -833,7 +871,16 @@
     "safeTitle": "Titik awal yang lebih aman",
     "thermalBody": "Panas berkelanjutan dapat merusak baterai, layar, penyimpanan, atau papan utama.",
     "thermalTitle": "Tekanan termal",
-    "title": "Sebelum Anda menambang"
+    "title": "Sebelum Anda menambang",
+    "levelHigh": "High risk",
+    "levelMedium": "Medium",
+    "levelNote": "Good to know",
+    "longTitle": "Long runs",
+    "longBody": "Wear adds up over hours and days. Set a session limit instead of leaving it running unattended.",
+    "unsupportedTitle": "Unsupported devices",
+    "unsupportedBody": "Unsupported or very old devices can crash, freeze or reboot under sustained load.",
+    "backgroundTitle": "Background limits",
+    "backgroundBody": "Android may stop or slow mining when the screen is off. This depends on your device and cannot be guaranteed."
   },
   "run": {
     "acceptedCount": "{count} diterima",
@@ -982,7 +1029,11 @@
     "pool": "Pool",
     "tempLimit": "Batas suhu",
     "threads": "Thread CPU",
-    "title": "Siap mulai menambang?"
+    "title": "Siap mulai menambang?",
+    "heatPoint": "Heat: the CPU runs at sustained load. Stop if the phone is too hot to hold.",
+    "batteryPoint": "Battery: constant load and charging heat wear the battery faster.",
+    "longRunPoint": "Long runs: results do not improve with time, but wear does. Set a session limit for unattended runs.",
+    "backgroundPoint": "Background: Android may pause or stop mining when the screen is off, depending on your battery settings."
   },
   "state": {
     "error": "Galat",
@@ -1097,5 +1148,45 @@
     "shareFailed": "Hasil tidak dapat dikirim. Periksa koneksi dan coba lagi.",
     "shareRejected": "Layanan tidak menerima hasil ini.",
     "noService": "Build ini tidak memiliki layanan statistik, jadi hasil hanya tersimpan di ponsel ini."
+  },
+  "welcome": {
+    "title": "Welcome to AndroMiner",
+    "intro": "Mine real crypto on your Android phone, then let it run while you do something else.",
+    "cpuTitle": "Built for phone CPUs",
+    "cpuBody": "A native ARM64 engine with thread and core controls tuned to your device.",
+    "safeTitle": "Safety limits on by default",
+    "safeBody": "Temperature and battery protection stop mining before your phone suffers.",
+    "afkTitle": "Made to run in the background",
+    "afkBody": "Check progress at a glance, or leave it. Mining continues with the screen off on devices that allow it.",
+    "privateTitle": "Your wallet stays yours",
+    "privateBody": "No account. Wallets, pools and logs never leave your phone.",
+    "stats": "AndroMiner shares anonymous usage statistics (a random ID, app and Android version, mining totals). You can switch this off any time in Settings.",
+    "start": "Get started"
+  },
+  "licenses": {
+    "back": "Kembali",
+    "group": {
+      "app": "AndroMiner",
+      "engines": "Mesin mining",
+      "linked": "Ditautkan ke mesin",
+      "bundled": "Kode sumber yang dibundel dengan mesin",
+      "android": "Aplikasi Android",
+      "ui": "Antarmuka"
+    },
+    "intro": "Kode AndroMiner sendiri berlisensi MIT. Mesin mining adalah program terpisah berlisensi GPL-3.0-or-later. Setiap entri menautkan ke lisensi aslinya, dan teks lengkapnya disertakan di aplikasi.",
+    "loadFailed": "Teks lisensi ini tidak dapat dimuat.",
+    "loading": "Memuat…",
+    "note": {
+      "engine": "Program terpisah; berjalan sebagai prosesnya sendiri.",
+      "tlsOnly": "Hanya build TLS.",
+      "xlarigOnly": "Hanya XLArig."
+    },
+    "offline": "Teks lengkap (offline)",
+    "offlineBody": "Teks lisensi lengkap ada di dalam aplikasi dan dapat dibuka tanpa koneksi internet.",
+    "sourceBody": "Setiap rilis melampirkan kode sumber mesin yang tepat, patch, dan skrip build, sebagaimana disyaratkan GPL.",
+    "sourceLink": "Kode sumber mesin dan rilis",
+    "title": "Lisensi sumber terbuka",
+    "view": "Lihat lisensi",
+    "viewNamed": "Lihat lisensi {name}"
   }
 }

@@ -6,7 +6,7 @@ import history from '../../../overview/history.png';
 import settings from '../../../overview/settings.png';
 import logo from '../../../assets/brand/androminer-logo.svg';
 
-const repo = 'https://github.com/Stawa/AndroMiner';
+const repo = 'https://github.com/AnnoyTech/AndroMiner';
 
 export const links = {
   repo,
@@ -14,6 +14,7 @@ export const links = {
   releases: `${repo}/releases`,
   privacy: '/privacy',
   terms: '/terms',
+  notices: '/notices',
   engines: `${repo}/blob/main/docs/engines.md`,
   issues: `${repo}/issues`,
   contributing: `${repo}/pulls`

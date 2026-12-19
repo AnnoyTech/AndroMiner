@@ -32,7 +32,8 @@ const columns = [
     title: 'Legal',
     items: [
       { label: 'Privacy policy', href: links.privacy },
-      { label: 'Terms of use', href: links.terms }
+      { label: 'Terms of use', href: links.terms },
+      { label: 'Open-source licenses', href: links.notices }
     ]
   }
 ];

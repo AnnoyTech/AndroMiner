@@ -90,7 +90,6 @@
     "browserPreview": "Просмотр в браузере",
     "continue": "Перейти к настройке",
     "intro": "Показания оборудования и питания перед первым запуском.",
-    "local": "Локальная проверка",
     "memory": "Память",
     "memoryBad": "Слишком мало доступной памяти для безопасного нативного майнинга.",
     "memoryGood": "Объём памяти сообщает устройство; фактическое выделение памяти майнером всё равно может завершиться ошибкой.",
@@ -115,7 +114,30 @@
     "threadsDetected": "Обнаружено: {count}",
     "threadsGood": "Достаточный запас для сбалансированного и производительного профилей.",
     "threadsLow": "Используйте режим экономии заряда или небольшое число потоков вручную.",
-    "title": "Проверка устройства"
+    "title": "Проверка устройства",
+    "groupRequired": "Required to mine",
+    "groupNow": "Right now",
+    "groupNowHint": "Conditions change. These are checked again before every start.",
+    "groupEngine": "Mining engine",
+    "groupBackground": "Background running",
+    "statusPass": "Good",
+    "statusWarn": "Check",
+    "statusFail": "Blocked",
+    "statusUnknown": "Unknown",
+    "architecture": "CPU architecture: {abi}",
+    "engineWeb": "Engine details are available in the Android app.",
+    "engineStatus_supported": "Supported",
+    "engineStatus_experimental": "Experimental",
+    "engineStatus_unsupported": "Unsupported",
+    "engineNoAbi": "This engine does not support your CPU architecture. Pick another engine or device.",
+    "engineInstalled": "Installed and ready.",
+    "engineNotInstalled": "Not installed yet. You can download it before your first run.",
+    "bgIntro": "AndroMiner cannot verify these settings, so they are not part of the pass/fail result. For long or screen-off sessions, set them once.",
+    "bgBatteryTitle": "Battery: allow unrestricted background use",
+    "bgBatteryBody": "In Android settings, open App info > Battery for AndroMiner and choose Unrestricted. Otherwise Android may stop mining when the screen is off.",
+    "bgNotifyTitle": "Notifications: allow",
+    "bgNotifyBody": "Mining runs as a foreground service. Its notification shows status and a Stop button, so keep notifications on.",
+    "bgLimits": "Some manufacturers add extra restrictions, and Android can still stop background apps. Continuous operation cannot be guaranteed."
   },
   "common": {
     "cancel": "Отмена",
@@ -193,7 +215,13 @@
     "workerName": "Имя воркера",
     "workerThreads": "рабочих потоков",
     "advanced": "Дополнительно",
-    "limitOff": "Отключено"
+    "limitOff": "Отключено",
+    "cpuLoad": "Using {percent}% of your CPU threads",
+    "impactLight": "Light load: stays cool and barely touches the battery. Best for leaving it running.",
+    "impactModerate": "Moderate load: a good balance for AFK mining.",
+    "impactHeavy": "Heavy load: highest hashrate, but the phone runs hot and drains faster. Keep it charging and ventilated.",
+    "protectionSummary": "Temperature limit: {temp} · Battery floor: {battery}",
+    "poolAdvanced": "Advanced connection"
   },
   "controls": {
     "group": "Управление майнингом",
@@ -260,7 +288,12 @@
     "checkAdded": "Добавлен",
     "checkRequired": "Обязательно",
     "checkConnected": "Подключено",
-    "limitValue": "лимит {value}"
+    "limitValue": "лимит {value}",
+    "glanceTitle": "Last 24 hours",
+    "glanceTime": "Mining time",
+    "glanceShares": "Accepted shares",
+    "glanceSpeed": "Avg speed",
+    "glanceLastRun": "Last run: {reason}"
   },
   "engine": {
     "title": "Движок майнинга",
@@ -440,7 +473,8 @@
     "tlsHint": "Поддерживаются зашифрованные пулы",
     "engines": "движки майнинга",
     "confirmOne": "Скачать {engine}",
-    "confirmAll": "Скачать все движки ({count})"
+    "confirmAll": "Скачать все движки ({count})",
+    "recommended": "Recommended"
   },
   "guard": {
     "battery": "Заряд упал ниже заданного лимита ({threshold}%). Зарядите телефон, прежде чем продолжить.",
@@ -574,7 +608,11 @@
     "pool": "Пул",
     "rangeLabel": "Период",
     "sessionHistory": "История сессий",
-    "filters": "Фильтры"
+    "filters": "Фильтры",
+    "bestRun": "Best run",
+    "bestRunNote": "Highest average of a single run",
+    "estHashes": "Est. hashes",
+    "estHashesNote": "Average speed × time, not a miner count"
   },
   "metric": {
     "battery": "Батарея",
@@ -833,7 +871,16 @@
     "safeTitle": "Более безопасная отправная точка",
     "thermalBody": "Длительный нагрев может повредить батарею, экран, накопитель или материнскую плату.",
     "thermalTitle": "Тепловая нагрузка",
-    "title": "Прежде чем начать майнинг"
+    "title": "Прежде чем начать майнинг",
+    "levelHigh": "High risk",
+    "levelMedium": "Medium",
+    "levelNote": "Good to know",
+    "longTitle": "Long runs",
+    "longBody": "Wear adds up over hours and days. Set a session limit instead of leaving it running unattended.",
+    "unsupportedTitle": "Unsupported devices",
+    "unsupportedBody": "Unsupported or very old devices can crash, freeze or reboot under sustained load.",
+    "backgroundTitle": "Background limits",
+    "backgroundBody": "Android may stop or slow mining when the screen is off. This depends on your device and cannot be guaranteed."
   },
   "run": {
     "acceptedCount": "Принято: {count}",
@@ -982,7 +1029,11 @@
     "pool": "Пул",
     "tempLimit": "Лимит температуры",
     "threads": "Потоки CPU",
-    "title": "Готовы начать майнинг?"
+    "title": "Готовы начать майнинг?",
+    "heatPoint": "Heat: the CPU runs at sustained load. Stop if the phone is too hot to hold.",
+    "batteryPoint": "Battery: constant load and charging heat wear the battery faster.",
+    "longRunPoint": "Long runs: results do not improve with time, but wear does. Set a session limit for unattended runs.",
+    "backgroundPoint": "Background: Android may pause or stop mining when the screen is off, depending on your battery settings."
   },
   "state": {
     "error": "Ошибка",
@@ -1097,5 +1148,45 @@
     "shareFailed": "Не удалось отправить результат. Проверьте соединение и попробуйте ещё раз.",
     "shareRejected": "Сервис не принял этот результат.",
     "noService": "В этой сборке не настроен сервис статистики, поэтому результаты остаются на телефоне."
+  },
+  "welcome": {
+    "title": "Welcome to AndroMiner",
+    "intro": "Mine real crypto on your Android phone, then let it run while you do something else.",
+    "cpuTitle": "Built for phone CPUs",
+    "cpuBody": "A native ARM64 engine with thread and core controls tuned to your device.",
+    "safeTitle": "Safety limits on by default",
+    "safeBody": "Temperature and battery protection stop mining before your phone suffers.",
+    "afkTitle": "Made to run in the background",
+    "afkBody": "Check progress at a glance, or leave it. Mining continues with the screen off on devices that allow it.",
+    "privateTitle": "Your wallet stays yours",
+    "privateBody": "No account. Wallets, pools and logs never leave your phone.",
+    "stats": "AndroMiner shares anonymous usage statistics (a random ID, app and Android version, mining totals). You can switch this off any time in Settings.",
+    "start": "Get started"
+  },
+  "licenses": {
+    "back": "Назад",
+    "group": {
+      "app": "AndroMiner",
+      "engines": "Майнинговые движки",
+      "linked": "Подключено к движкам",
+      "bundled": "Исходники в составе движков",
+      "android": "Android-приложение",
+      "ui": "Интерфейс"
+    },
+    "intro": "Собственный код AndroMiner распространяется по лицензии MIT. Майнинговые движки — отдельные программы под GPL-3.0-or-later. Каждая запись ведёт на оригинальную лицензию, а полные тексты входят в приложение.",
+    "loadFailed": "Не удалось загрузить текст этой лицензии.",
+    "loading": "Загрузка…",
+    "note": {
+      "engine": "Отдельная программа; работает как собственный процесс.",
+      "tlsOnly": "Только сборки с TLS.",
+      "xlarigOnly": "Только XLArig."
+    },
+    "offline": "Полные тексты (офлайн)",
+    "offlineBody": "Полные тексты лицензий встроены в приложение и открываются без интернета.",
+    "sourceBody": "К каждому релизу прилагаются точные исходники движков, патчи и скрипты сборки, как того требует GPL.",
+    "sourceLink": "Исходники движков и релизы",
+    "title": "Лицензии открытого ПО",
+    "view": "Открыть лицензию",
+    "viewNamed": "Открыть лицензию {name}"
   }
 }

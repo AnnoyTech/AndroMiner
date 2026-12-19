@@ -6,7 +6,7 @@ miner (API 24, NEON required, stripped release flags); see
 [docs/engines.md](../docs/engines.md#armv7-armeabi-v7a) for what is and is not verified.
 
 The app can download prebuilt miners from the
-[`miner-builder` branch](https://github.com/Stawa/AndroMiner/tree/miner-builder).
+[`miner-builder` branch](https://github.com/AnnoyTech/AndroMiner/tree/miner-builder).
 Build locally when you need a different XMRig version or build configuration.
 
 The downloader uses an immutable revision and the SHA-256 pins embedded in
@@ -30,6 +30,28 @@ source and build directories and installs its own library (`libxmrig.so`, `libxm
 ```bash
 ENGINE=xmrigcc WITH_TLS=ON RELEASE_BUILD=1 bash miner-builder/build-xmrig-android.sh
 ```
+
+## Licenses and source
+
+The engines are GPL-3.0-or-later and are modified only by [patches](patches/README.md).
+`package-engine-source.sh <out.tar.gz> <tag> [files to hash]` bundles the corresponding source
+(pristine upstream trees at the commits that were built, patches, scripts, manifest). Run it after
+the engine builds; the release workflow does and attaches the result to the release. Upstream files
+are written byte for byte (no line-ending conversion, `export-ignore` files kept) and each tree is
+checked against its commit before packaging, so run it on Linux; `SHA256SUMS.txt` in the bundle
+covers every other file. See
+[THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md).
+
+### Verifying a release
+
+TLS and non-TLS engines are built by separate runs (`WITH_TLS=ON` / `OFF`); the non-TLS library
+contains no OpenSSL, and the release workflow fails if that, or the TLS banner, is wrong.
+The Verify release engine build workflow (`verify-release.yml`, manual and read-only) rebuilds a
+tag's engines and runs `verify/compare-engine.py` against the library in the release APKs. Its verdict
+says "bit-for-bit" only when the SHA-256 values match. Local rebuilds of all five existing releases
+were source-corresponding but not bit-for-bit: the build embeds build dates and the CI workspace and
+NDK paths, and the TLS build is not repeatable even against itself. See the reproducibility entry
+(H2) in [LICENSING_AUDIT.md](../LICENSING_AUDIT.md).
 
 ## Requirements
 
@@ -66,7 +88,7 @@ bash miner-builder/build-xmrig-android.sh
 | Target ABI (`arm64-v8a` or `armeabi-v7a`)      | `-Abi` (no v7a defaults) | `ABI=<abi>`       |
 | Strip and drop debug info/build ids            | Bash builder only        | `RELEASE_BUILD=1` |
 
-The Bash builder pins XMRig to `v6.26.0` (the PowerShell builder defaults to `master`);
+The Bash builder pins XMRig to `v6.26.0` (so does the PowerShell builder);
 libuv defaults to `v1.48.0`, and OpenSSL to
 `openssl-4.0.0`. TLS builds link OpenSSL statically. A no-TLS binary cannot connect
 to encrypted pools.

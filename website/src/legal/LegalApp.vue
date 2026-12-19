@@ -3,6 +3,7 @@ import { computed, onMounted } from 'vue';
 import { renderMarkdown } from '../docs/markdown';
 import SiteFooter from '../site/SiteFooter.vue';
 import SiteHeader from '../site/SiteHeader.vue';
+import NoticesPage from './NoticesPage.vue';
 import privacy from './privacy.md?raw';
 import terms from './terms.md?raw';
 
@@ -11,7 +12,8 @@ const updated = 'November 6, 2026';
 
 const pages = {
   '/privacy': { title: 'Privacy policy', source: privacy },
-  '/terms': { title: 'Terms of use', source: terms }
+  '/terms': { title: 'Terms of use', source: terms },
+  '/notices': { title: 'Open-source licenses', source: '' }
 } as const;
 type Path = keyof typeof pages;
 
@@ -21,6 +23,14 @@ const rendered = computed(() => renderMarkdown(page.value.source));
 
 onMounted(() => {
   document.title = `${page.value.title} · AndroMiner`;
+  if (path === '/notices') {
+    document
+      .querySelector('meta[name="description"]')
+      ?.setAttribute(
+        'content',
+        'Open-source software in AndroMiner: component, version, SPDX license and a link to the upstream license file.'
+      );
+  }
 });
 </script>
 
@@ -46,10 +56,13 @@ onMounted(() => {
       >
     </nav>
     <main class="min-w-0">
-      <article class="prose">
+      <NoticesPage v-if="path === '/notices'" />
+      <article v-else class="prose">
         <div v-html="rendered.html"></div>
       </article>
-      <p class="mt-10 font-mono text-xs text-muted">Last updated {{ updated }}</p>
+      <p v-if="path !== '/notices'" class="mt-10 font-mono text-xs text-muted">
+        Last updated {{ updated }}
+      </p>
     </main>
   </div>
   <SiteFooter />

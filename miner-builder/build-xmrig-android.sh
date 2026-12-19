@@ -386,18 +386,20 @@ fi
 log_step "Restoring $ENGINE_NAME ($ENGINE_REF)"
 clone_or_update "$ENGINE_REPO" "$ENGINE_REF" "$SRC_DIR/$ENGINE"
 
-log_step "Preparing $ENGINE_NAME Android CMake patch"
-if grep -q "pthread rt dl log" "$SRC_DIR/$ENGINE/CMakeLists.txt"; then
-  perl -0pi -e 's/pthread rt dl log/dl/g' "$SRC_DIR/$ENGINE/CMakeLists.txt"
-fi
-perl -0pi -e 's/if \(WIN32\)/if (WIN32 AND NOT ANDROID)/g' "$SRC_DIR/$ENGINE/CMakeLists.txt"
-perl -0pi -e 's/NOT CMAKE_GENERATOR STREQUAL Xcode\)/NOT CMAKE_GENERATOR STREQUAL Xcode AND NOT ANDROID)/g' "$SRC_DIR/$ENGINE/CMakeLists.txt"
-if [[ -f "$SRC_DIR/$ENGINE/src/base/net/tls/TlsGen.cpp" ]]; then
-  perl -0pi -e 's/auto name = X509_get_subject_name\(m_x509\);/auto name = const_cast<X509_NAME *>(X509_get_subject_name(m_x509));/g' "$SRC_DIR/$ENGINE/src/base/net/tls/TlsGen.cpp"
-fi
-if [[ -f "$SRC_DIR/$ENGINE/src/donate.h" ]]; then
-  perl -0pi -e 's/constexpr const int kDefaultDonateLevel = \d+;/constexpr const int kDefaultDonateLevel = 0;/g; s/constexpr const int kMinimumDonateLevel = \d+;/constexpr const int kMinimumDonateLevel = 0;/g' "$SRC_DIR/$ENGINE/src/donate.h"
-fi
+log_step "Applying AndroMiner patches to $ENGINE_NAME"
+# The patches are the only changes made to upstream source; see patches/README.md.
+# Already applied (reused source tree) is fine; anything else that does not apply is an error.
+for patch in "$BUILDER_DIR/patches/$ENGINE"/*.patch; do
+  if git -C "$SRC_DIR/$ENGINE" apply --check "$patch" 2>/dev/null; then
+    git -C "$SRC_DIR/$ENGINE" apply "$patch"
+    log_detail "Patch" "$(basename "$patch")"
+  elif git -C "$SRC_DIR/$ENGINE" apply --reverse --check "$patch" 2>/dev/null; then
+    log_detail "Patch" "$(basename "$patch") (already applied)"
+  else
+    log_error "$(basename "$patch") does not apply to $ENGINE_NAME $ENGINE_REF."
+    exit 1
+  fi
+done
 
 log_step "Building $ENGINE_NAME"
 log_detail "TLS" "$WITH_TLS"

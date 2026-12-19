@@ -41,7 +41,7 @@ Mining returns depend on coin prices, network difficulty, your hardware and your
 
 ## Third-party software
 
-AndroMiner can use third-party mining engines (XMRig, XMRigCC, XLArig). They are separate projects under their own licenses (GPL-3.0) and are not made by this project. Their behavior, and the pools and networks you connect to, are outside our control. AndroMiner's own code is under the MIT license; see the [source repository](https://github.com/Stawa/AndroMiner) for the license files and notices.
+AndroMiner can use third-party mining engines (XMRig, XMRigCC, XLArig). They are separate projects under their own licenses (GPL-3.0) and are not made by this project. Their behavior, and the pools and networks you connect to, are outside our control. AndroMiner's own code is under the MIT license; see the [source repository](https://github.com/AnnoyTech/AndroMiner) for the license files and notices.
 
 ## Privacy
 
@@ -53,4 +53,4 @@ These terms may change. The version on this page is the current one, and the dat
 
 ## Contact
 
-Questions or problems: open an issue on [GitHub](https://github.com/Stawa/AndroMiner/issues).
+Questions or problems: open an issue on [GitHub](https://github.com/AnnoyTech/AndroMiner/issues).

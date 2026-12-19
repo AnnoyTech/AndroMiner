@@ -17,7 +17,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Stawa/AndroMiner/releases"><strong>Download an APK</strong></a>
+  <a href="https://github.com/AnnoyTech/AndroMiner/releases"><strong>Download an APK</strong></a>
   &nbsp; · &nbsp;
   <a href="#getting-started">Getting started</a>
   &nbsp; · &nbsp;
@@ -80,7 +80,7 @@ existing runs. The wallet is a placeholder. Tap any image for full size.
 
 ## Download & installation
 
-Get an APK from [GitHub Releases](https://github.com/Stawa/AndroMiner/releases),
+Get an APK from [GitHub Releases](https://github.com/AnnoyTech/AndroMiner/releases),
 open it on your phone, and allow installation from that source if Android asks.
 For encrypted pool connections without a separate miner download, choose the TLS APK.
 
@@ -264,7 +264,7 @@ Configured limits and protection checks reduce risk; they are not guarantees.
 
 Translations are welcome; see [localization](docs/localization.md) for how to add a language.
 
-[Report a problem](https://github.com/Stawa/AndroMiner/issues) with your device
+[Report a problem](https://github.com/AnnoyTech/AndroMiner/issues) with your device
 model, Android version, APK variant, steps to reproduce, and relevant diagnostic
 or miner output. Remove wallet addresses, pool credentials, and other private
 details before posting. For code changes, describe the behavior changed and how
@@ -273,7 +273,13 @@ you checked it on Android.
 ## License
 
 AndroMiner application code is licensed under [MIT](LICENSE).
-The bundled mining engines are licensed separately under GPLv3: [XMRig](https://github.com/xmrig/xmrig/blob/master/LICENSE),
+
+The bundled mining engines are separate programs under GPL-3.0-or-later:
+[XMRig](https://github.com/xmrig/xmrig/blob/master/LICENSE),
 [XMRigCC](https://github.com/Bendr0id/xmrigCC/blob/master/LICENSE) and
-[XLArig](https://github.com/scala-network/XLArig/blob/master/LICENSE). See
-[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for versions, sources and attribution.
+[XLArig](https://github.com/scala-network/XLArig/blob/master/LICENSE). They are built with small
+patches, listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) and stored in
+[miner-builder/patches](miner-builder/patches). Each release attaches
+`androminer-engine-source-<tag>.tar.gz`, the corresponding source for the engines in that
+release. License texts are in [public/licenses](public/licenses) and in the app under
+Settings → About → Open source licenses.

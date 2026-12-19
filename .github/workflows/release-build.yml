@@ -34,7 +34,7 @@ jobs:
       - name: Set up Bun
         uses: oven-sh/setup-bun@v2
         with:
-          bun-version: latest
+          bun-version: 1.4.6
 
       - name: Set up Node.js
         uses: actions/setup-node@v7
@@ -246,6 +246,10 @@ jobs:
           unzip -l "$apk" | grep -q 'lib/arm64-v8a/libxlarig.so'
           unzip -l "$apk" | grep -q 'lib/armeabi-v7a/libxmrigcc.so'
           unzip -l "$apk" | grep -q 'lib/armeabi-v7a/libxlarig.so'
+          for abi in arm64-v8a armeabi-v7a; do
+            n="$(unzip -p "$apk" "lib/$abi/libxmrig.so" | grep -ac 'OpenSSL 4.0.0' || true)"
+            [ "${n:-0}" -eq 1 ] || { echo "::error::TLS APK: lib/$abi/libxmrig.so must contain exactly one OpenSSL 4.0.0 banner"; exit 1; }
+          done
           cp "$apk" "release-assets/androminer-tls-${{ github.event.release.tag_name }}.apk"
 
       - name: Build no-TLS arm64 miner
@@ -315,7 +319,24 @@ jobs:
           unzip -l "$apk" | grep -q 'lib/arm64-v8a/libxlarig.so'
           unzip -l "$apk" | grep -q 'lib/armeabi-v7a/libxmrigcc.so'
           unzip -l "$apk" | grep -q 'lib/armeabi-v7a/libxlarig.so'
+          for abi in arm64-v8a armeabi-v7a; do
+            n="$(unzip -p "$apk" "lib/$abi/libxmrig.so" | grep -ac 'OpenSSL' || true)"
+            [ "${n:-0}" -eq 0 ] || { echo "::error::No-TLS APK: lib/$abi/libxmrig.so must not contain OpenSSL"; exit 1; }
+          done
           cp "$apk" "release-assets/androminer-notls-${{ github.event.release.tag_name }}.apk"
+
+      - name: Package engine source
+        if: github.event_name == 'release'
+        env:
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+        run: |
+          set -euo pipefail
+          # GPL-3.0 section 6: upstream trees at the commits just built, patches, build scripts, manifest.
+          bash miner-builder/package-engine-source.sh \
+            "release-assets/androminer-engine-source-${RELEASE_TAG}.tar.gz" "$RELEASE_TAG" \
+            "release-assets/androminer-download-${RELEASE_TAG}.apk" \
+            "release-assets/androminer-tls-${RELEASE_TAG}.apk" \
+            "release-assets/androminer-notls-${RELEASE_TAG}.apk"
 
       - name: Collect release outputs
         if: github.event_name == 'release'
@@ -325,10 +346,31 @@ jobs:
           test -f "release-assets/androminer-tls-${{ github.event.release.tag_name }}.apk"
           test -f "release-assets/androminer-notls-${{ github.event.release.tag_name }}.apk"
           test -f "release-assets/androminer-web-${{ github.event.release.tag_name }}.zip"
+          test -f "release-assets/androminer-engine-source-${{ github.event.release.tag_name }}.tar.gz"
 
       - name: Write downloadable checksums
         if: github.event_name == 'release'
-        run: (cd release-assets && sha256sum *.apk *.zip > SHA256SUMS)
+        run: (cd release-assets && sha256sum *.apk *.zip *.tar.gz > SHA256SUMS)
+
+      - name: Verify release assets
+        if: github.event_name == 'release'
+        env:
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+        run: |
+          set -euo pipefail
+          (cd release-assets && sha256sum -c SHA256SUMS)
+          check="$(mktemp -d)"
+          tar -xzf "release-assets/androminer-engine-source-${RELEASE_TAG}.tar.gz" -C "$check"
+          bundle="$check/androminer-engine-source-${RELEASE_TAG}"
+          (cd "$bundle" && sha256sum -c --quiet SHA256SUMS.txt)
+          for f in LICENSE licenses/GPL-3.0-or-later.txt THIRD_PARTY_NOTICES.md MANIFEST.txt \
+                   miner-builder/build-xmrig-android.sh miner-builder/patches/README.md; do
+            test -f "$bundle/$f"
+          done
+          for apk in download tls notls; do
+            sum="$(sha256sum "release-assets/androminer-${apk}-${RELEASE_TAG}.apk" | cut -d' ' -f1)"
+            grep -q "$sum" "$bundle/MANIFEST.txt"
+          done
 
       - name: Upload workflow artifacts
         if: github.event_name == 'release'
@@ -343,7 +385,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           RELEASE_TAG: ${{ github.event.release.tag_name }}
-        run: gh release upload "$RELEASE_TAG" release-assets/* --clobber
+        run: gh release upload "$RELEASE_TAG" release-assets/*
 
       - name: Add SHA256 checksums to GitHub Release notes
         if: github.event_name == 'release'
@@ -358,6 +400,10 @@ jobs:
           next_body_file="$RUNNER_TEMP/release-body-with-sha256.md"
 
           {
+            echo "## Source code"
+            echo
+            echo "The bundled mining engines (XMRig, XMRigCC, XLArig) are GPL-3.0-or-later. Their corresponding source, patches, build scripts and license texts are in \`androminer-engine-source-${RELEASE_TAG}.tar.gz\` attached to this release (see \`MANIFEST.txt\` and \`SHA256SUMS.txt\` inside)."
+            echo
             echo "## SHA256 checksums"
             echo
             echo "| File | SHA256 |"
@@ -371,7 +417,7 @@ jobs:
 
           gh release view "$RELEASE_TAG" --json body -q '.body // ""' > "$current_body_file"
           awk '
-            /^## SHA256 checksums$/ { skip = 1; next }
+            /^## (SHA256 checksums|Source code)$/ { skip = 1; next }
             skip && /^## / { skip = 0 }
             !skip { print }
           ' "$current_body_file" > "$next_body_file"

@@ -1,11 +1,13 @@
 <script setup lang="ts">
-import { computed, onMounted } from 'vue';
+import { computed, onMounted, ref } from 'vue';
 import BrandLogo from '../components/BrandLogo.vue';
 import { useAppVersion } from '../composables/useAppVersion';
 import { useNativeMinerInfo } from '../composables/useNativeMinerInfo';
 import MaterialIcon from '../components/MaterialIcon.vue';
+import LicensesView from './LicensesView.vue';
 import { formatNumber, t } from '../i18n';
 
+const showLicenses = ref(false);
 const { build, variantLabel, version, refreshAppVersion } = useAppVersion();
 const { minerInfo } = useNativeMinerInfo();
 const appDetails = computed(() => [
@@ -103,7 +105,8 @@ onMounted(() => {
 });
 </script>
 <template>
-  <div class="app-page phone-page about-page">
+  <LicensesView v-if="showLicenses" @close="showLicenses = false" />
+  <div v-else class="app-page phone-page about-page">
     <header class="screen-heading">
       <h1>{{ $t('settings.about') }}</h1>
     </header>
@@ -149,6 +152,10 @@ onMounted(() => {
         </li>
       </ul>
     </details>
+
+    <button class="outline-button" @click="showLicenses = true">
+      {{ $t('licenses.title') }} <MaterialIcon name="arrow_forward" :size="18" />
+    </button>
 
     <p class="about-note">
       <strong>{{ $t('about.experimental') }}</strong>

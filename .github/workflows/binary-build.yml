@@ -237,6 +237,27 @@ jobs:
 
           Source and build scripts live in the `miner-builder/` directory on the `main` branch.
           EOF
+          # GPL-3.0 notices: these are GPL-3.0-or-later programs, so ship the license, the patches and
+          # the exact upstream commits that were built next to the binaries.
+          cp public/licenses/GPL-3.0-or-later.txt miner-payload/LICENSE
+          mkdir -p miner-payload/licenses miner-payload/patches
+          cp public/licenses/*.txt miner-payload/licenses/
+          cp -r miner-builder/patches/. miner-payload/patches/
+          {
+            echo "# Corresponding source"
+            echo
+            echo "The files under \`lib/\` are XMRig, XMRigCC and XLArig, licensed GPL-3.0-or-later (see \`LICENSE\`),"
+            echo "plus libuv (MIT) and, in TLS builds, OpenSSL (Apache-2.0). Other notices: \`licenses/\`."
+            echo
+            echo "They were built from these unmodified upstream commits with the patches in \`patches/\`:"
+            echo
+            for dep in xmrig xmrigcc xlarig libuv openssl; do
+              echo "- $dep: $(git -C miner-builder/work/src/$dep remote get-url origin) at $(git -C miner-builder/work/src/$dep rev-parse HEAD)"
+            done
+            echo
+            echo "Build scripts: https://github.com/${{ github.repository }}/tree/${{ github.sha }}/miner-builder"
+            echo "Each AndroMiner release also attaches a source bundle with these trees."
+          } > miner-payload/SOURCE.md
 
       - name: Upload miner artifact
         uses: actions/upload-artifact@v7

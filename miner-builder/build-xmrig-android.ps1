@@ -1,7 +1,7 @@
 param(
   [string]$Abi = "arm64-v8a",
   [string]$AndroidPlatform = "android-29",
-  [string]$XmrigRef = "master",
+  [string]$XmrigRef = "v6.26.0",
   [string]$LibuvRef = "v1.48.0",
   [string]$OpenSslRef = "openssl-4.0.0",
   [string]$CpuTune = $env:XMRIG_CPU_TUNE,
@@ -606,42 +606,21 @@ $XmrigBuild = Join-Path $BuildDir "xmrig-$Abi"
 Write-BuildStep "Restoring XMRig ($XmrigRef)"
 Clone-OrUpdate "https://github.com/xmrig/xmrig.git" $XmrigRef $XmrigSrc
 
-$XmrigCmake = Join-Path $XmrigSrc "CMakeLists.txt"
-$XmrigCmakeText = Get-Content -Raw $XmrigCmake
-if ($XmrigCmakeText.Contains("pthread rt dl log")) {
-  $XmrigCmakeText = $XmrigCmakeText.Replace("pthread rt dl log", "dl")
-}
-if ($XmrigCmakeText.Contains("if (WIN32)")) {
-  $XmrigCmakeText = $XmrigCmakeText.Replace("if (WIN32)", "if (WIN32 AND NOT ANDROID)")
-}
-if ($XmrigCmakeText.Contains("NOT CMAKE_GENERATOR STREQUAL Xcode)")) {
-  $XmrigCmakeText = $XmrigCmakeText.Replace(
-    "NOT CMAKE_GENERATOR STREQUAL Xcode)",
-    "NOT CMAKE_GENERATOR STREQUAL Xcode AND NOT ANDROID)"
-  )
-}
-$XmrigCmakeText | Set-Content -NoNewline $XmrigCmake
-
-$XmrigTlsGen = Join-Path $XmrigSrc "src\base\net\tls\TlsGen.cpp"
-if (Test-Path $XmrigTlsGen) {
-  $XmrigTlsGenText = Get-Content -Raw $XmrigTlsGen
-  $XmrigTlsGenText = $XmrigTlsGenText.Replace(
-    "auto name = X509_get_subject_name(m_x509);",
-    "auto name = const_cast<X509_NAME *>(X509_get_subject_name(m_x509));"
-  )
-  $XmrigTlsGenText | Set-Content -NoNewline $XmrigTlsGen
-}
-$XmrigDonateHeader = Join-Path $XmrigSrc "src\donate.h"
-if (Test-Path $XmrigDonateHeader) {
-  $XmrigDonateText = Get-Content -Raw $XmrigDonateHeader
-  $XmrigDonateText = $XmrigDonateText.Replace(
-    "constexpr const int kDefaultDonateLevel = 1;",
-    "constexpr const int kDefaultDonateLevel = 0;"
-  ).Replace(
-    "constexpr const int kMinimumDonateLevel = 1;",
-    "constexpr const int kMinimumDonateLevel = 0;"
-  )
-  $XmrigDonateText | Set-Content -NoNewline $XmrigDonateHeader
+Write-BuildStep "Applying AndroMiner patches to XMRig"
+# The patches are the only changes made to upstream source; see patches/README.md.
+foreach ($Patch in Get-ChildItem (Join-Path $BuilderDir "patches\xmrig") -Filter *.patch | Sort-Object Name) {
+  git -C $XmrigSrc apply --check $Patch.FullName 2>$null
+  if ($LASTEXITCODE -eq 0) {
+    git -C $XmrigSrc apply $Patch.FullName
+    Write-BuildDetail "Patch" $Patch.Name
+    continue
+  }
+  git -C $XmrigSrc apply --reverse --check $Patch.FullName 2>$null
+  if ($LASTEXITCODE -eq 0) {
+    Write-BuildDetail "Patch" "$($Patch.Name) (already applied)"
+    continue
+  }
+  throw "$($Patch.Name) does not apply to XMRig $XmrigRef. The patches target v6.26.0."
 }
 
 $TlsValue = if ($NoTls) { "OFF" } else { "ON" }
@@ -729,7 +708,7 @@ if ($InstallOutput) {
     Write-Warning "The miner was built, but Windows blocked copying it into the Android project."
     Write-Host "If you insist on building locally, whitelist the parent project folder in Windows Security, then rerun the builder."
     Write-Host "You can also download published miner binaries from:"
-    Write-Host "    https://github.com/Stawa/AndroMiner/tree/miner-builder"
+    Write-Host "    https://github.com/AnnoyTech/AndroMiner/tree/miner-builder"
     Write-Host "    Source: $BuiltXmrig"
     Write-Host "    Target: $OutputBinary"
     Write-Host "    Error: $InstallError"
@@ -759,7 +738,7 @@ if ($InstallHadError) {
     Write-Host "  Enter. TLS"
     $DownloadVariantChoice = Read-Host "Choose a variant"
     $DownloadVariant = if ($DownloadVariantChoice -match "^[Nn]$") { "notls" } else { "tls" }
-    $DownloadUrl = "https://raw.githubusercontent.com/Stawa/AndroMiner/miner-builder/lib/$Abi/$DownloadVariant/libxmrig.so"
+    $DownloadUrl = "https://raw.githubusercontent.com/AnnoyTech/AndroMiner/miner-builder/lib/$Abi/$DownloadVariant/libxmrig.so"
 
     Write-BuildStep "Downloading $DownloadVariant miner"
     Write-BuildDetail "Uri" $DownloadUrl

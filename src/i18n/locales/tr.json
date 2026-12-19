@@ -90,7 +90,6 @@
     "browserPreview": "Tarayıcı önizlemesi",
     "continue": "Kuruluma devam et",
     "intro": "İlk çalıştırmanızdan önce bildirilen donanım ve güç okumaları.",
-    "local": "Yerel kontrol",
     "memory": "Bellek",
     "memoryBad": "Güvenli yerel madencilik için kullanılabilir bellek çok az.",
     "memoryGood": "Bellek kapasitesi cihaz tarafından bildirilir; gerçek madenci tahsisi yine de başarısız olabilir.",
@@ -115,7 +114,30 @@
     "threadsDetected": "{count} algılandı",
     "threadsGood": "Dengeli veya performans profilleri için yeterli pay var.",
     "threadsLow": "Pil Tasarrufu'nu veya düşük bir özel iş parçacığı sayısını kullanın.",
-    "title": "Cihaz kontrolü"
+    "title": "Cihaz kontrolü",
+    "groupRequired": "Required to mine",
+    "groupNow": "Right now",
+    "groupNowHint": "Conditions change. These are checked again before every start.",
+    "groupEngine": "Mining engine",
+    "groupBackground": "Background running",
+    "statusPass": "Good",
+    "statusWarn": "Check",
+    "statusFail": "Blocked",
+    "statusUnknown": "Unknown",
+    "architecture": "CPU architecture: {abi}",
+    "engineWeb": "Engine details are available in the Android app.",
+    "engineStatus_supported": "Supported",
+    "engineStatus_experimental": "Experimental",
+    "engineStatus_unsupported": "Unsupported",
+    "engineNoAbi": "This engine does not support your CPU architecture. Pick another engine or device.",
+    "engineInstalled": "Installed and ready.",
+    "engineNotInstalled": "Not installed yet. You can download it before your first run.",
+    "bgIntro": "AndroMiner cannot verify these settings, so they are not part of the pass/fail result. For long or screen-off sessions, set them once.",
+    "bgBatteryTitle": "Battery: allow unrestricted background use",
+    "bgBatteryBody": "In Android settings, open App info > Battery for AndroMiner and choose Unrestricted. Otherwise Android may stop mining when the screen is off.",
+    "bgNotifyTitle": "Notifications: allow",
+    "bgNotifyBody": "Mining runs as a foreground service. Its notification shows status and a Stop button, so keep notifications on.",
+    "bgLimits": "Some manufacturers add extra restrictions, and Android can still stop background apps. Continuous operation cannot be guaranteed."
   },
   "common": {
     "cancel": "İptal",
@@ -193,7 +215,13 @@
     "workerName": "Worker adı",
     "workerThreads": "çalışan iş parçacığı",
     "advanced": "Gelişmiş",
-    "limitOff": "Kapalı"
+    "limitOff": "Kapalı",
+    "cpuLoad": "Using {percent}% of your CPU threads",
+    "impactLight": "Light load: stays cool and barely touches the battery. Best for leaving it running.",
+    "impactModerate": "Moderate load: a good balance for AFK mining.",
+    "impactHeavy": "Heavy load: highest hashrate, but the phone runs hot and drains faster. Keep it charging and ventilated.",
+    "protectionSummary": "Temperature limit: {temp} · Battery floor: {battery}",
+    "poolAdvanced": "Advanced connection"
   },
   "controls": {
     "group": "Madencilik kontrolleri",
@@ -260,7 +288,12 @@
     "checkAdded": "Eklendi",
     "checkRequired": "Gerekli",
     "checkConnected": "Bağlı",
-    "limitValue": "sınır {value}"
+    "limitValue": "sınır {value}",
+    "glanceTitle": "Last 24 hours",
+    "glanceTime": "Mining time",
+    "glanceShares": "Accepted shares",
+    "glanceSpeed": "Avg speed",
+    "glanceLastRun": "Last run: {reason}"
   },
   "engine": {
     "title": "Madencilik motoru",
@@ -440,7 +473,8 @@
     "tlsHint": "Şifreli havuzlar desteklenir",
     "engines": "madencilik motorları",
     "confirmOne": "{engine} indir",
-    "confirmAll": "Tüm motorları indir ({count})"
+    "confirmAll": "Tüm motorları indir ({count})",
+    "recommended": "Recommended"
   },
   "guard": {
     "battery": "Pil yapılandırılan sınırın (%{threshold}) altına düştü. Devam etmeden önce telefonu şarj edin.",
@@ -574,7 +608,11 @@
     "pool": "Havuz",
     "rangeLabel": "Zaman aralığı",
     "sessionHistory": "Oturum geçmişi",
-    "filters": "Filtreler"
+    "filters": "Filtreler",
+    "bestRun": "Best run",
+    "bestRunNote": "Highest average of a single run",
+    "estHashes": "Est. hashes",
+    "estHashesNote": "Average speed × time, not a miner count"
   },
   "metric": {
     "battery": "Pil",
@@ -833,7 +871,16 @@
     "safeTitle": "Daha güvenli bir başlangıç noktası",
     "thermalBody": "Sürekli ısı bataryaya, ekrana, depolamaya veya ana karta zarar verebilir.",
     "thermalTitle": "Isıl stres",
-    "title": "Madencilikten önce"
+    "title": "Madencilikten önce",
+    "levelHigh": "High risk",
+    "levelMedium": "Medium",
+    "levelNote": "Good to know",
+    "longTitle": "Long runs",
+    "longBody": "Wear adds up over hours and days. Set a session limit instead of leaving it running unattended.",
+    "unsupportedTitle": "Unsupported devices",
+    "unsupportedBody": "Unsupported or very old devices can crash, freeze or reboot under sustained load.",
+    "backgroundTitle": "Background limits",
+    "backgroundBody": "Android may stop or slow mining when the screen is off. This depends on your device and cannot be guaranteed."
   },
   "run": {
     "acceptedCount": "{count} kabul edildi",
@@ -982,7 +1029,11 @@
     "pool": "Havuz",
     "tempLimit": "Sıcaklık sınırı",
     "threads": "CPU iş parçacıkları",
-    "title": "Madenciliğe başlamaya hazır mısınız?"
+    "title": "Madenciliğe başlamaya hazır mısınız?",
+    "heatPoint": "Heat: the CPU runs at sustained load. Stop if the phone is too hot to hold.",
+    "batteryPoint": "Battery: constant load and charging heat wear the battery faster.",
+    "longRunPoint": "Long runs: results do not improve with time, but wear does. Set a session limit for unattended runs.",
+    "backgroundPoint": "Background: Android may pause or stop mining when the screen is off, depending on your battery settings."
   },
   "state": {
     "error": "Hata",
@@ -1097,5 +1148,45 @@
     "shareFailed": "Sonuç gönderilemedi. Bağlantınızı kontrol edip tekrar deneyin.",
     "shareRejected": "Hizmet bu sonucu kabul etmedi.",
     "noService": "Bu sürümde istatistik hizmeti yapılandırılmamış, bu yüzden sonuçlar bu telefonda kalır."
+  },
+  "welcome": {
+    "title": "Welcome to AndroMiner",
+    "intro": "Mine real crypto on your Android phone, then let it run while you do something else.",
+    "cpuTitle": "Built for phone CPUs",
+    "cpuBody": "A native ARM64 engine with thread and core controls tuned to your device.",
+    "safeTitle": "Safety limits on by default",
+    "safeBody": "Temperature and battery protection stop mining before your phone suffers.",
+    "afkTitle": "Made to run in the background",
+    "afkBody": "Check progress at a glance, or leave it. Mining continues with the screen off on devices that allow it.",
+    "privateTitle": "Your wallet stays yours",
+    "privateBody": "No account. Wallets, pools and logs never leave your phone.",
+    "stats": "AndroMiner shares anonymous usage statistics (a random ID, app and Android version, mining totals). You can switch this off any time in Settings.",
+    "start": "Get started"
+  },
+  "licenses": {
+    "back": "Geri",
+    "group": {
+      "app": "AndroMiner",
+      "engines": "Madencilik motorları",
+      "linked": "Motorlara bağlanan",
+      "bundled": "Motorlarla gelen kaynak kodu",
+      "android": "Android uygulaması",
+      "ui": "Arayüz"
+    },
+    "intro": "AndroMiner'ın kendi kodu MIT lisanslıdır. Madencilik motorları ayrı GPL-3.0-or-later programlarıdır. Her kayıt kendi orijinal lisansına bağlanır; tam metinler uygulamayla birlikte gelir.",
+    "loadFailed": "Bu lisans metni yüklenemedi.",
+    "loading": "Yükleniyor…",
+    "note": {
+      "engine": "Ayrı program; kendi işlemi olarak çalışır.",
+      "tlsOnly": "Yalnızca TLS derlemeleri.",
+      "xlarigOnly": "Yalnızca XLArig."
+    },
+    "offline": "Tam metinler (çevrimdışı)",
+    "offlineBody": "Lisansların tam metinleri uygulamanın içindedir ve internet bağlantısı olmadan açılır.",
+    "sourceBody": "GPL'nin gerektirdiği gibi her sürüme motorların tam kaynak kodu, yamalar ve derleme betikleri eklenir.",
+    "sourceLink": "Motor kaynak kodu ve sürümler",
+    "title": "Açık kaynak lisansları",
+    "view": "Lisansı gör",
+    "viewNamed": "{name} lisansını gör"
   }
 }

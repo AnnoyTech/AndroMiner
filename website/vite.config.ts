@@ -10,7 +10,8 @@ const routes = (): Plugin => {
     const path = (req.url ?? '').split('?')[0]!;
     if (path === '/') req.url = '/landing.html';
     else if (path === '/stats') req.url = '/stats.html';
-    else if (path === '/privacy' || path === '/terms') req.url = '/legal.html';
+    else if (path === '/privacy' || path === '/terms' || path === '/notices')
+      req.url = '/legal.html';
     else if (path === '/docs' || path.startsWith('/docs/')) req.url = '/docs.html';
     next();
   };

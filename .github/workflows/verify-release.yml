@@ -1,0 +1,108 @@
+name: Verify release engine build
+
+# Rebuilds the XMRig engine of a published release from that tag's own sources and scripts and compares
+# it with the library inside the release APKs (miner-builder/verify/compare-engine.py). Read-only: it
+# downloads release assets, uploads nothing to the release and never touches signing keys.
+# A green run means the comparison finished; the verdict in the summary says what matched.
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag to verify, for example v1.4.0
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    env:
+      NDK_VERSION: 27.2.12479018
+      ABI: arm64-v8a
+      ANDROID_PLATFORM: android-29
+      XMRIG_REF: v6.26.0
+      LIBUV_REF: v1.48.0
+      OPENSSL_REF: openssl-4.0.0
+      QUIET: 'ON'
+      TAG: ${{ inputs.tag }}
+    steps:
+      # The tag's checkout stays at the default workspace path: the engines embed it, so a different
+      # path would be reported as a difference.
+      - name: Check out the release tag
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.tag }}
+          fetch-depth: 0
+
+      - name: Get the comparison tool from main
+        run: |
+          set -euo pipefail
+          git fetch --depth 1 origin main
+          git show FETCH_HEAD:miner-builder/verify/compare-engine.py > "$RUNNER_TEMP/compare-engine.py"
+
+      - name: Install native build tools and the NDK
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y build-essential cmake make ninja-build perl pkg-config
+          (yes || true) | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "ndk;$NDK_VERSION"
+          echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/$NDK_VERSION" >> "$GITHUB_ENV"
+
+      - name: Download the release APKs and extract the engine libraries
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/release" "$RUNNER_TEMP/report"
+          gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --dir "$RUNNER_TEMP/release" \
+            --pattern "androminer-tls-$TAG.apk" --pattern "androminer-notls-$TAG.apk"
+          for v in tls notls; do
+            unzip -p "$RUNNER_TEMP/release/androminer-$v-$TAG.apk" lib/arm64-v8a/libxmrig.so > "$RUNNER_TEMP/release-$v.so"
+            sha256sum "$RUNNER_TEMP/release/androminer-$v-$TAG.apk" "$RUNNER_TEMP/release-$v.so" >> "$RUNNER_TEMP/report/release-sha256.txt"
+          done
+
+      - name: Rebuild the TLS engine
+        env:
+          WITH_TLS: 'ON'
+        run: |
+          bash miner-builder/build-xmrig-android.sh
+          cp android/app/src/main/jniLibs/arm64-v8a/libxmrig.so "$RUNNER_TEMP/rebuilt-tls.so"
+
+      - name: Rebuild the no-TLS engine
+        env:
+          WITH_TLS: 'OFF'
+        run: |
+          bash miner-builder/build-xmrig-android.sh
+          cp android/app/src/main/jniLibs/arm64-v8a/libxmrig.so "$RUNNER_TEMP/rebuilt-notls.so"
+
+      - name: Compare
+        run: |
+          set -euo pipefail
+          status=0
+          {
+            echo "## Release $TAG: rebuilt engine vs release APK"
+            echo
+            echo "| Variant | Verdict |"
+            echo "| --- | --- |"
+          } >> "$GITHUB_STEP_SUMMARY"
+          for v in tls notls; do
+            python3 -I "$RUNNER_TEMP/compare-engine.py" "$RUNNER_TEMP/release-$v.so" "$RUNNER_TEMP/rebuilt-$v.so" \
+              --json "$RUNNER_TEMP/report/compare-$v.json" > /dev/null || status=1
+            verdict="$(python3 -c "import json,sys;print(json.load(open(sys.argv[1]))['verdict'])" "$RUNNER_TEMP/report/compare-$v.json")"
+            echo "| $v | $verdict |" >> "$GITHUB_STEP_SUMMARY"
+          done
+          echo >> "$GITHUB_STEP_SUMMARY"
+          echo "Only \`BIT-FOR-BIT IDENTICAL\` means the same bytes. See the attached JSON for the residual differences." >> "$GITHUB_STEP_SUMMARY"
+          exit "$status"
+
+      - name: Upload the comparison report and rebuilt libraries
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: verify-${{ inputs.tag }}
+          path: |
+            ${{ runner.temp }}/report/*
+            ${{ runner.temp }}/rebuilt-*.so
+          if-no-files-found: warn

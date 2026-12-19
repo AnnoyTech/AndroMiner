@@ -90,7 +90,6 @@
     "browserPreview": "Xem trước trên trình duyệt",
     "continue": "Tiếp tục thiết lập",
     "intro": "Số đo phần cứng và nguồn điện được báo cáo, trước lần chạy đầu tiên của bạn.",
-    "local": "Kiểm tra cục bộ",
     "memory": "Bộ nhớ",
     "memoryBad": "Bộ nhớ khả dụng quá ít để đào gốc an toàn.",
     "memoryGood": "Dung lượng bộ nhớ do thiết bị báo cáo; việc cấp phát thực tế của thợ đào vẫn có thể thất bại.",
@@ -115,7 +114,30 @@
     "threadsDetected": "Phát hiện {count}",
     "threadsGood": "Đủ dư địa cho cấu hình cân bằng hoặc hiệu năng.",
     "threadsLow": "Dùng Tiết kiệm pin hoặc số luồng tùy chỉnh thấp.",
-    "title": "Kiểm tra thiết bị"
+    "title": "Kiểm tra thiết bị",
+    "groupRequired": "Required to mine",
+    "groupNow": "Right now",
+    "groupNowHint": "Conditions change. These are checked again before every start.",
+    "groupEngine": "Mining engine",
+    "groupBackground": "Background running",
+    "statusPass": "Good",
+    "statusWarn": "Check",
+    "statusFail": "Blocked",
+    "statusUnknown": "Unknown",
+    "architecture": "CPU architecture: {abi}",
+    "engineWeb": "Engine details are available in the Android app.",
+    "engineStatus_supported": "Supported",
+    "engineStatus_experimental": "Experimental",
+    "engineStatus_unsupported": "Unsupported",
+    "engineNoAbi": "This engine does not support your CPU architecture. Pick another engine or device.",
+    "engineInstalled": "Installed and ready.",
+    "engineNotInstalled": "Not installed yet. You can download it before your first run.",
+    "bgIntro": "AndroMiner cannot verify these settings, so they are not part of the pass/fail result. For long or screen-off sessions, set them once.",
+    "bgBatteryTitle": "Battery: allow unrestricted background use",
+    "bgBatteryBody": "In Android settings, open App info > Battery for AndroMiner and choose Unrestricted. Otherwise Android may stop mining when the screen is off.",
+    "bgNotifyTitle": "Notifications: allow",
+    "bgNotifyBody": "Mining runs as a foreground service. Its notification shows status and a Stop button, so keep notifications on.",
+    "bgLimits": "Some manufacturers add extra restrictions, and Android can still stop background apps. Continuous operation cannot be guaranteed."
   },
   "common": {
     "cancel": "Hủy",
@@ -193,7 +215,13 @@
     "workerName": "Tên worker",
     "workerThreads": "luồng làm việc",
     "advanced": "Nâng cao",
-    "limitOff": "Tắt"
+    "limitOff": "Tắt",
+    "cpuLoad": "Using {percent}% of your CPU threads",
+    "impactLight": "Light load: stays cool and barely touches the battery. Best for leaving it running.",
+    "impactModerate": "Moderate load: a good balance for AFK mining.",
+    "impactHeavy": "Heavy load: highest hashrate, but the phone runs hot and drains faster. Keep it charging and ventilated.",
+    "protectionSummary": "Temperature limit: {temp} · Battery floor: {battery}",
+    "poolAdvanced": "Advanced connection"
   },
   "controls": {
     "group": "Điều khiển đào",
@@ -260,7 +288,12 @@
     "checkAdded": "Đã thêm",
     "checkRequired": "Bắt buộc",
     "checkConnected": "Đã cắm",
-    "limitValue": "giới hạn {value}"
+    "limitValue": "giới hạn {value}",
+    "glanceTitle": "Last 24 hours",
+    "glanceTime": "Mining time",
+    "glanceShares": "Accepted shares",
+    "glanceSpeed": "Avg speed",
+    "glanceLastRun": "Last run: {reason}"
   },
   "engine": {
     "title": "Công cụ đào",
@@ -440,7 +473,8 @@
     "tlsHint": "Hỗ trợ pool mã hóa",
     "engines": "công cụ đào",
     "confirmOne": "Tải {engine}",
-    "confirmAll": "Tải tất cả công cụ ({count})"
+    "confirmAll": "Tải tất cả công cụ ({count})",
+    "recommended": "Recommended"
   },
   "guard": {
     "battery": "Pin đã xuống dưới giới hạn đã cấu hình ({threshold}%). Hãy sạc điện thoại trước khi tiếp tục.",
@@ -574,7 +608,11 @@
     "pool": "Pool",
     "rangeLabel": "Khoảng thời gian",
     "sessionHistory": "Lịch sử phiên",
-    "filters": "Bộ lọc"
+    "filters": "Bộ lọc",
+    "bestRun": "Best run",
+    "bestRunNote": "Highest average of a single run",
+    "estHashes": "Est. hashes",
+    "estHashesNote": "Average speed × time, not a miner count"
   },
   "metric": {
     "battery": "Pin",
@@ -833,7 +871,16 @@
     "safeTitle": "Một điểm khởi đầu an toàn hơn",
     "thermalBody": "Nhiệt kéo dài có thể làm hỏng pin, màn hình, bộ nhớ hoặc bo mạch chủ.",
     "thermalTitle": "Căng thẳng nhiệt",
-    "title": "Trước khi bạn đào"
+    "title": "Trước khi bạn đào",
+    "levelHigh": "High risk",
+    "levelMedium": "Medium",
+    "levelNote": "Good to know",
+    "longTitle": "Long runs",
+    "longBody": "Wear adds up over hours and days. Set a session limit instead of leaving it running unattended.",
+    "unsupportedTitle": "Unsupported devices",
+    "unsupportedBody": "Unsupported or very old devices can crash, freeze or reboot under sustained load.",
+    "backgroundTitle": "Background limits",
+    "backgroundBody": "Android may stop or slow mining when the screen is off. This depends on your device and cannot be guaranteed."
   },
   "run": {
     "acceptedCount": "{count} được chấp nhận",
@@ -982,7 +1029,11 @@
     "pool": "Pool",
     "tempLimit": "Giới hạn nhiệt độ",
     "threads": "Luồng CPU",
-    "title": "Sẵn sàng bắt đầu đào?"
+    "title": "Sẵn sàng bắt đầu đào?",
+    "heatPoint": "Heat: the CPU runs at sustained load. Stop if the phone is too hot to hold.",
+    "batteryPoint": "Battery: constant load and charging heat wear the battery faster.",
+    "longRunPoint": "Long runs: results do not improve with time, but wear does. Set a session limit for unattended runs.",
+    "backgroundPoint": "Background: Android may pause or stop mining when the screen is off, depending on your battery settings."
   },
   "state": {
     "error": "Lỗi",
@@ -1097,5 +1148,45 @@
     "shareFailed": "Không gửi được kết quả. Hãy kiểm tra kết nối và thử lại.",
     "shareRejected": "Dịch vụ không chấp nhận kết quả này.",
     "noService": "Bản dựng này chưa cấu hình dịch vụ thống kê, nên kết quả chỉ nằm trên điện thoại này."
+  },
+  "welcome": {
+    "title": "Welcome to AndroMiner",
+    "intro": "Mine real crypto on your Android phone, then let it run while you do something else.",
+    "cpuTitle": "Built for phone CPUs",
+    "cpuBody": "A native ARM64 engine with thread and core controls tuned to your device.",
+    "safeTitle": "Safety limits on by default",
+    "safeBody": "Temperature and battery protection stop mining before your phone suffers.",
+    "afkTitle": "Made to run in the background",
+    "afkBody": "Check progress at a glance, or leave it. Mining continues with the screen off on devices that allow it.",
+    "privateTitle": "Your wallet stays yours",
+    "privateBody": "No account. Wallets, pools and logs never leave your phone.",
+    "stats": "AndroMiner shares anonymous usage statistics (a random ID, app and Android version, mining totals). You can switch this off any time in Settings.",
+    "start": "Get started"
+  },
+  "licenses": {
+    "back": "Quay lại",
+    "group": {
+      "app": "AndroMiner",
+      "engines": "Công cụ đào",
+      "linked": "Liên kết vào công cụ đào",
+      "bundled": "Mã nguồn đi kèm công cụ đào",
+      "android": "Ứng dụng Android",
+      "ui": "Giao diện"
+    },
+    "intro": "Mã nguồn riêng của AndroMiner dùng giấy phép MIT. Các công cụ đào là chương trình riêng theo GPL-3.0-or-later. Mỗi mục liên kết đến giấy phép gốc, và toàn văn được đóng gói trong ứng dụng.",
+    "loadFailed": "Không thể tải nội dung giấy phép này.",
+    "loading": "Đang tải…",
+    "note": {
+      "engine": "Chương trình riêng; chạy như một tiến trình độc lập.",
+      "tlsOnly": "Chỉ bản có TLS.",
+      "xlarigOnly": "Chỉ XLArig."
+    },
+    "offline": "Toàn văn (ngoại tuyến)",
+    "offlineBody": "Toàn văn các giấy phép nằm trong ứng dụng và mở được khi không có internet.",
+    "sourceBody": "Mỗi bản phát hành đính kèm mã nguồn chính xác của công cụ đào, bản vá và tập lệnh build, theo yêu cầu của GPL.",
+    "sourceLink": "Mã nguồn công cụ đào và bản phát hành",
+    "title": "Giấy phép nguồn mở",
+    "view": "Xem giấy phép",
+    "viewNamed": "Xem giấy phép của {name}"
   }
 }
