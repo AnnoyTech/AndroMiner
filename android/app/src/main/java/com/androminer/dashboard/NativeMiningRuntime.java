@@ -1528,13 +1528,12 @@ final class NativeMiningRuntime {
     private void logAllowedCpuChange() {
         if (minerPid <= 0) return;
         String allowed = null;
-        try {
-            allowed =
-                    CpuTopology.allowedCpus(
-                            new String(
-                                    java.nio.file.Files.readAllBytes(
-                                            new File("/proc/" + minerPid + "/status").toPath()),
-                                    java.nio.charset.StandardCharsets.UTF_8));
+        try (java.io.FileInputStream in =
+                new java.io.FileInputStream("/proc/" + minerPid + "/status")) {
+            java.io.ByteArrayOutputStream out = new java.io.ByteArrayOutputStream();
+            byte[] buf = new byte[4096];
+            for (int n; (n = in.read(buf)) > 0; ) out.write(buf, 0, n);
+            allowed = CpuTopology.allowedCpus(out.toString("UTF-8"));
         } catch (IOException | RuntimeException unreadable) {
             /* The process exited or /proc is hidden; nothing to report. */
         }
