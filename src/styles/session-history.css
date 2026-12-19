@@ -10,6 +10,15 @@
   gap: 10px;
   margin-top: 18px;
 }
+/* Short screens: place the two buttons side by side so the pinned bar stays small. */
+@media (max-height: 700px) {
+  .st-sheet-actions {
+    grid-template-columns: 1fr 1fr;
+  }
+  .st-sheet-actions > :only-child {
+    grid-column: 1 / -1;
+  }
+}
 .st-sheet-actions button {
   min-height: 52px;
   border-radius: 16px;

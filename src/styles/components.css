@@ -18,6 +18,14 @@
   padding-top: calc(40px + var(--app-inset-top));
   padding-bottom: calc(32px + var(--app-inset-bottom));
 }
+/* Keep the main action reachable on short screens without hunting for it below the fold. */
+.onboarding-page > .primary-button:last-child {
+  position: sticky;
+  bottom: calc(12px + var(--app-inset-bottom));
+  z-index: 5;
+  /* Solid page-coloured margin so scrolling text never peeks around the button. */
+  box-shadow: 0 0 0 12px rgb(var(--color-app-bg));
+}
 .data-feedback {
   padding-top: 16px;
   padding-bottom: 0;
@@ -1466,6 +1474,15 @@ details.surface[open] {
   overscroll-behavior: contain;
   animation: sheet-in 180ms ease-out;
 }
+/* On short screens the sheet scrolls, so keep its buttons pinned to the bottom edge. */
+.detail-sheet > .dialog-actions,
+.detail-sheet > .st-sheet-actions {
+  position: sticky;
+  bottom: 0;
+  margin-bottom: calc(-24px - var(--app-inset-bottom));
+  padding: 12px 0 calc(24px + var(--app-inset-bottom));
+  background: rgb(var(--color-app-card));
+}
 .detail-sheet > .section-copy,
 .detail-sheet > .notice,
 .detail-sheet > .action-row,
@@ -1617,4 +1634,46 @@ progress {
 .sheet-leave-to {
   transform: translateY(20px);
   opacity: 0;
+}
+
+.check-status {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 4px;
+  margin-top: 2px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: rgb(var(--color-app-muted));
+}
+.risk-row[data-level='high'] > .material-symbols-rounded {
+  color: var(--danger);
+}
+.risk-row[data-level='medium'] > .material-symbols-rounded {
+  color: rgb(var(--color-app-yellow));
+}
+.risk-level {
+  margin-left: 8px;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgb(var(--color-app-muted));
+}
+.warn-points {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.warn-points li {
+  display: flex;
+  gap: 10px;
+  font-size: 0.8125rem;
+  color: rgb(var(--color-app-muted));
+}
+.warn-points .material-symbols-rounded {
+  flex-shrink: 0;
+  color: rgb(var(--color-app-yellow));
 }

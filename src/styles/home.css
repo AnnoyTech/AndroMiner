@@ -95,6 +95,8 @@
 }
 .hm-vitals article {
   display: grid;
+  /* Labels may wrap on narrow phones; keep the values on one line across all columns. */
+  grid-template-rows: 1fr auto;
   gap: 6px;
   padding: 16px 12px;
   min-width: 0;
@@ -106,7 +108,8 @@
   padding-left: 0;
 }
 .hm-vitals strong {
-  font-size: 1.375rem;
+  font-size: clamp(1.0625rem, 5.4vw, 1.375rem);
+  align-self: end;
   font-weight: 600;
   letter-spacing: -0.02em;
   font-variant-numeric: tabular-nums;
@@ -133,4 +136,12 @@
     column-gap: 40px;
     row-gap: 32px;
   }
+}
+/* The device readings above already end in a divider, and the strip draws no lines of its own. */
+.hm-vitals + .hm-glance {
+  border-top: 0;
+  padding-top: 0;
+}
+.hm-glance .hm-vitals {
+  border-block: 0;
 }

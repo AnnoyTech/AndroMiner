@@ -8,29 +8,31 @@
   background: rgb(var(--color-app-bg));
 }
 .cfg-tabs {
-  display: flex;
-  gap: 8px;
-  overflow-x: auto;
-  scrollbar-width: none;
-  scroll-snap-type: x proximity;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
 }
 .cfg-tabs::-webkit-scrollbar {
   display: none;
 }
 .cfg-tabs button {
   display: inline-flex;
-  flex: none;
+  flex-direction: column;
+  justify-content: center;
   align-items: center;
-  gap: 8px;
-  min-height: 40px;
-  padding: 0 16px;
-  border-radius: 999px;
+  gap: 2px;
+  min-height: 56px;
+  padding: 6px 2px;
+  border-radius: 12px;
   background: rgb(var(--color-app-elevated));
-  font-size: 0.875rem;
+  font-size: 0.75rem;
   font-weight: 600;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
+  /* Longer translations wrap instead of widening the four-column row. */
+  min-width: 0;
+  text-align: center;
+  line-height: 1.15;
   color: rgb(var(--color-app-on));
-  scroll-snap-align: start;
   transition:
     background-color 180ms,
     color 180ms;
@@ -159,7 +161,7 @@
   min-height: 48px;
   padding: 0;
   border: 0;
-  border-radius: 999px;
+  border-radius: 14px;
   background: rgb(var(--color-app-elevated));
 }
 .cfg-profiles {
@@ -506,4 +508,55 @@ html.motion-reduced .pool-test-spin {
 }
 .pool-test-preview .outline-button {
   gap: 6px;
+}
+
+/* CPU load summary and protection summary */
+.cfg-load {
+  display: grid;
+  gap: 6px;
+}
+.cfg-load-bar {
+  height: 6px;
+  border-radius: 3px;
+  background: rgb(var(--color-app-elevated));
+  overflow: hidden;
+}
+.cfg-load-bar > i {
+  display: block;
+  height: 100%;
+  border-radius: 3px;
+  background: rgb(var(--color-app-green));
+  transition: width 200ms;
+}
+.cfg-load strong {
+  font-size: 0.875rem;
+}
+.cfg-load p {
+  font-size: 0.8125rem;
+  color: rgb(var(--color-app-muted));
+}
+.cfg-summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgb(var(--color-app-elevated));
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+@media (prefers-reduced-motion: reduce) {
+  .cfg-load-bar > i {
+    transition: none;
+  }
+}
+/* On narrow phones the run button drops below the title instead of squeezing the pool address. */
+@media (max-width: 399px) {
+  .pool-test-head {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .pool-test-run {
+    grid-column: 1 / -1;
+    justify-content: center;
+  }
 }

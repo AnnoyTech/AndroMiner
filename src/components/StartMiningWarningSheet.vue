@@ -45,7 +45,9 @@ useDialogFocus(
       tabindex="-1"
     >
       <div class="section-heading">
-        <h2 id="start-title" class="dialog-title">{{ $t('start.title') }}</h2>
+        <h2 id="start-title" class="dialog-title">
+          <MaterialIcon name="bolt" :size="22" />{{ $t('start.title') }}
+        </h2>
         <button class="outline-button" :aria-label="$t('start.close')" @click="emit('cancel')">
           <MaterialIcon name="close" :size="20" />
         </button>
@@ -85,8 +87,14 @@ useDialogFocus(
           </dd>
         </div>
       </dl>
+      <ul class="warn-points">
+        <li><MaterialIcon name="device_thermostat" :size="20" />{{ $t('start.heatPoint') }}</li>
+        <li><MaterialIcon name="battery_alert" :size="20" />{{ $t('start.batteryPoint') }}</li>
+        <li><MaterialIcon name="schedule" :size="20" />{{ $t('start.longRunPoint') }}</li>
+        <li><MaterialIcon name="bedtime" :size="20" />{{ $t('start.backgroundPoint') }}</li>
+      </ul>
       <div class="notice">
-        <MaterialIcon name="warning" :size="20" />
+        <MaterialIcon name="info" :size="20" />
         <p>
           {{ $t('start.notice') }}
         </p>

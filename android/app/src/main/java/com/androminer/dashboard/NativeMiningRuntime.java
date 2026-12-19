@@ -271,7 +271,6 @@ final class NativeMiningRuntime {
     private static final int MAX_LOG_LINES = 80;
     private static final String PREFS_NAME = "androminer_native_miner";
     private static final String PREF_MINER_VARIANT = "miner_variant";
-    private static final double PERFORMANCE_CORE_FREQ_RATIO = 0.90D;
 
     private static class ApiTelemetry {
 
@@ -353,17 +352,6 @@ final class NativeMiningRuntime {
         }
     }
 
-    private static class CpuCoreInfo {
-
-        final int index;
-        final long maxFrequencyKhz;
-
-        CpuCoreInfo(int index, long maxFrequencyKhz) {
-            this.index = index;
-            this.maxFrequencyKhz = maxFrequencyKhz;
-        }
-    }
-
     private final ExecutorService outputExecutor = Executors.newSingleThreadExecutor();
     private final ExecutorService controlExecutor = Executors.newSingleThreadExecutor();
     private JSObject activeConfig;
@@ -385,6 +373,7 @@ final class NativeMiningRuntime {
     private boolean minerCpuUsageAvailable;
     private long lastMinerCpuJiffies;
     private long lastCpuSampleAtMs;
+    private String lastAllowedCpus = "";
     private volatile int minerPid = -1;
     private MinerEngine activeEngine = MinerEngine.byId(MinerEngine.XMRIG);
     /** Engine the UI currently has selected; decides which binary the status reports on. */
@@ -859,6 +848,7 @@ final class NativeMiningRuntime {
             difficulty = 0;
             networkLatencyMs = 0;
             resetCpuUsageSampling();
+            lastAllowedCpus = "";
             acceptedShares = 0;
             rejectedShares = 0;
             activeThreads = 0;
@@ -1087,6 +1077,7 @@ final class NativeMiningRuntime {
                         ? "running"
                         : "connecting",
                 "watchdog");
+        logAllowedCpuChange();
         try {
             checkpoint(false);
         } catch (RuntimeException failure) {
@@ -1394,11 +1385,9 @@ final class NativeMiningRuntime {
         }
 
         int cpuCount = Math.max(1, Runtime.getRuntime().availableProcessors());
-        List<CpuCoreInfo> cores = readCpuCoreInfo(cpuCount);
-        List<Integer> selectedCores = selectCoresByFrequency(normalized, cores);
-        if (selectedCores.isEmpty()) {
-            selectedCores = selectCoresByIndex(normalized, cpuCount);
-        }
+        long[] maxKhz = new long[cpuCount];
+        for (int cpu = 0; cpu < cpuCount; cpu += 1) maxKhz[cpu] = readCpuMaxFrequencyKhz(cpu);
+        List<Integer> selectedCores = CpuTopology.select(normalized, maxKhz);
 
         long mask = createCpuMask(selectedCores);
         if (mask <= 0) {
@@ -1421,15 +1410,6 @@ final class NativeMiningRuntime {
         }
 
         return "auto";
-    }
-
-    private List<CpuCoreInfo> readCpuCoreInfo(int cpuCount) {
-        List<CpuCoreInfo> cores = new ArrayList<>();
-        for (int index = 0; index < cpuCount; index += 1) {
-            cores.add(new CpuCoreInfo(index, readCpuMaxFrequencyKhz(index)));
-        }
-
-        return cores;
     }
 
     private long readCpuMaxFrequencyKhz(int cpuIndex) {
@@ -1470,46 +1450,6 @@ final class NativeMiningRuntime {
         } catch (IOException exception) {
             return null;
         }
-    }
-
-    private List<Integer> selectCoresByFrequency(String affinity, List<CpuCoreInfo> cores) {
-        List<Integer> selected = new ArrayList<>();
-        long fastestKhz = 0;
-        for (CpuCoreInfo core : cores) {
-            fastestKhz = Math.max(fastestKhz, core.maxFrequencyKhz);
-        }
-
-        if (fastestKhz <= 0) {
-            return selected;
-        }
-
-        double performanceThreshold = fastestKhz * PERFORMANCE_CORE_FREQ_RATIO;
-        for (CpuCoreInfo core : cores) {
-            if (core.maxFrequencyKhz <= 0) {
-                continue;
-            }
-
-            boolean isPerformanceCore = core.maxFrequencyKhz >= performanceThreshold;
-            if ((affinity.equals("big") && isPerformanceCore)
-                    || (affinity.equals("little") && !isPerformanceCore)) {
-                selected.add(core.index);
-            }
-        }
-
-        return selected;
-    }
-
-    private List<Integer> selectCoresByIndex(String affinity, int cpuCount) {
-        List<Integer> selected = new ArrayList<>();
-        int splitIndex = Math.max(1, cpuCount / 2);
-        for (int index = 0; index < cpuCount; index += 1) {
-            if ((affinity.equals("big") && index >= splitIndex)
-                    || (affinity.equals("little") && index < splitIndex)) {
-                selected.add(index);
-            }
-        }
-
-        return selected;
     }
 
     private long createCpuMask(List<Integer> cores) {
@@ -1582,6 +1522,25 @@ final class NativeMiningRuntime {
         }
 
         return -1;
+    }
+
+    /** Android cpusets can confine a backgrounded app's miner to a few cores; taskset cannot widen them. */
+    private void logAllowedCpuChange() {
+        if (minerPid <= 0) return;
+        String allowed = null;
+        try {
+            allowed =
+                    CpuTopology.allowedCpus(
+                            new String(
+                                    java.nio.file.Files.readAllBytes(
+                                            new File("/proc/" + minerPid + "/status").toPath()),
+                                    java.nio.charset.StandardCharsets.UTF_8));
+        } catch (IOException | RuntimeException unreadable) {
+            /* The process exited or /proc is hidden; nothing to report. */
+        }
+        if (allowed == null || allowed.equals(lastAllowedCpus)) return;
+        lastAllowedCpus = allowed;
+        appendLog("Miner may run on CPUs " + allowed + ".");
     }
 
     private void resetCpuUsageSampling() {
@@ -2688,7 +2647,7 @@ final class NativeMiningRuntime {
     }
 
     private String getMinerDownloadUrl(MinerEngine engine, String variant) {
-        return "https://raw.githubusercontent.com/Stawa/AndroMiner/"
+        return "https://raw.githubusercontent.com/AnnoyTech/AndroMiner/"
                 + MinerIntegrity.revision(engine.id)
                 + "/lib/"
                 + DEVICE_ABI

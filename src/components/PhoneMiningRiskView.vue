@@ -11,25 +11,31 @@ const summaryItems = [
   { label: 'risk.factDevice', value: 'risk.factDeviceValue' }
 ];
 
-const risks = [
-  {
-    icon: 'trending_down',
-    title: 'risk.returnTitle',
-    body: 'risk.returnBody',
-    tone: 'bg-app-yellow/15 text-app-yellow'
-  },
+type RiskLevel = 'high' | 'medium' | 'note';
+const levelLabel: Record<RiskLevel, string> = {
+  high: 'risk.levelHigh',
+  medium: 'risk.levelMedium',
+  note: 'risk.levelNote'
+};
+
+// Ordered by severity: heat and battery can cause permanent damage, the rest degrade the experience.
+const risks: Array<{ icon: string; title: string; body: string; level: RiskLevel }> = [
   {
     icon: 'device_thermostat',
     title: 'risk.thermalTitle',
     body: 'risk.thermalBody',
-    tone: 'bg-red-500/15 text-red-600 dark:text-red-300'
+    level: 'high'
   },
+  { icon: 'battery_alert', title: 'risk.batteryTitle', body: 'risk.batteryBody', level: 'high' },
+  { icon: 'schedule', title: 'risk.longTitle', body: 'risk.longBody', level: 'medium' },
   {
-    icon: 'battery_alert',
-    title: 'risk.batteryTitle',
-    body: 'risk.batteryBody',
-    tone: 'bg-orange-500/15 text-orange-700 dark:text-orange-300'
-  }
+    icon: 'phonelink_erase',
+    title: 'risk.unsupportedTitle',
+    body: 'risk.unsupportedBody',
+    level: 'medium'
+  },
+  { icon: 'trending_down', title: 'risk.returnTitle', body: 'risk.returnBody', level: 'medium' },
+  { icon: 'bedtime', title: 'risk.backgroundTitle', body: 'risk.backgroundBody', level: 'note' }
 ];
 
 const safeguards = [
@@ -69,10 +75,11 @@ const safeguards = [
       </div>
     </section>
     <section class="surface">
-      <article v-for="risk in risks" :key="risk.title" class="risk-row">
+      <article v-for="risk in risks" :key="risk.title" class="risk-row" :data-level="risk.level">
         <MaterialIcon :name="risk.icon" :size="23" />
         <div>
-          <strong>{{ $t(risk.title) }}</strong>
+          <strong>{{ $t(risk.title) }}</strong
+          ><span class="risk-level">{{ $t(levelLabel[risk.level]) }}</span>
           <p>{{ $t(risk.body) }}</p>
         </div>
       </article>

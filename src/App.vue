@@ -20,6 +20,7 @@ import BottomNav, { type AppTab } from './components/BottomNav.vue';
 import MaterialIcon from './components/MaterialIcon.vue';
 import MinerDownloadWarningSheet from './components/MinerDownloadWarningSheet.vue';
 import PhoneMiningRiskView from './components/PhoneMiningRiskView.vue';
+import WelcomeView from './components/WelcomeView.vue';
 import StartMiningWarningSheet from './components/StartMiningWarningSheet.vue';
 import CrashRestartPrompt from './components/CrashRestartPrompt.vue';
 import { useNativeMinerInfo } from './composables/useNativeMinerInfo';
@@ -54,6 +55,11 @@ const drawerOpen = ref(false);
 const importInput = ref<HTMLInputElement | null>(null);
 const systemCheckComplete = ref(false);
 const phoneRiskWarningAccepted = ref(localStorage.getItem(phoneRiskWarningKey) === 'true');
+// Existing installs already accepted the risk warning, so they skip the welcome.
+const welcomeKey = 'androminer-welcome-seen';
+const welcomeSeen = ref(
+  localStorage.getItem(welcomeKey) === 'true' || phoneRiskWarningAccepted.value
+);
 const minerDownloadWarningOpen = ref(false);
 const minerDownloadError = ref('');
 /** True when the download sheet was opened because a start needs a missing engine. */
@@ -199,6 +205,11 @@ const confirmStartMining = async (): Promise<void> => {
 
 const requestResumeMining = (): void => {
   startWarningOpen.value = true;
+};
+
+const finishWelcome = (): void => {
+  welcomeSeen.value = true;
+  localStorage.setItem(welcomeKey, 'true');
 };
 
 const acceptPhoneRiskWarning = (): void => {
@@ -423,8 +434,8 @@ const isMiningConfig = (value: unknown): value is MiningConfig => {
   return (
     Boolean(
       candidate.coin &&
-      typeof candidate.coin.id === 'string' &&
-      typeof candidate.coin.symbol === 'string'
+        typeof candidate.coin.id === 'string' &&
+        typeof candidate.coin.symbol === 'string'
     ) &&
     ['walletAddress', 'poolUrl', 'workerName', 'password', 'algorithm', 'protocol'].every(
       (key) => typeof candidate[key as keyof MiningConfig] === 'string'
@@ -583,7 +594,8 @@ onBeforeUnmount(() => {
       'app-shell-ready': systemCheckComplete && phoneRiskWarningAccepted && !sessionFullscreen
     }"
   >
-    <PhoneMiningRiskView v-if="!phoneRiskWarningAccepted" @continue="acceptPhoneRiskWarning" />
+    <WelcomeView v-if="!welcomeSeen" @continue="finishWelcome" />
+    <PhoneMiningRiskView v-else-if="!phoneRiskWarningAccepted" @continue="acceptPhoneRiskWarning" />
 
     <template v-else>
       <SystemCheckView

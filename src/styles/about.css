@@ -95,3 +95,63 @@
     grid-column: 1 / -1;
   }
 }
+.license-list {
+  display: grid;
+}
+.license-list > li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  gap: 2px 12px;
+  padding: 12px 0;
+  border-top: 1px solid rgb(var(--color-app-line));
+}
+.license-main {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 8px;
+  min-width: 0;
+}
+.license-name {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: rgb(var(--color-app-on));
+}
+.license-version,
+.license-main code {
+  font-size: 0.75rem;
+  color: rgb(var(--color-app-muted));
+}
+.license-note {
+  grid-column: 1;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: rgb(var(--color-app-muted));
+}
+.license-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 44px;
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-self: center;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: rgb(var(--color-app-green-ink));
+}
+.license-link:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+.license-text {
+  max-height: 24rem;
+  margin-top: 8px;
+  overflow: auto;
+  font-size: 0.6875rem;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: rgb(var(--color-app-muted));
+}

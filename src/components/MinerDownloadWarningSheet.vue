@@ -101,7 +101,8 @@ useDialogFocus(
           :disabled="downloading"
           @click="selectedVariant = 'tls'"
         >
-          <MaterialIcon name="lock" :size="20" /><strong>TLS</strong
+          <MaterialIcon name="lock" :size="20" /><strong
+            >TLS <span class="risk-level">{{ $t('download.recommended') }}</span></strong
           ><small>{{ $t('download.tlsHint') }}</small></button
         ><button
           :aria-pressed="selectedVariant === 'notls'"

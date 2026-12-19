@@ -3,6 +3,7 @@ import { formatSensor } from '../utils/miningTelemetry';
 import { computed } from 'vue';
 import MaterialIcon from '../components/MaterialIcon.vue';
 import type { DeviceTelemetry } from '../types/mining';
+import { useNativeMinerInfo } from '../composables/useNativeMinerInfo';
 import { t } from '../i18n';
 
 interface SystemCheckViewProps {
@@ -142,6 +143,50 @@ const checkItems = computed<CheckItem[]>(() => [
   }
 ]);
 
+// The first three checks decide whether this phone can mine at all; the rest reflect current conditions.
+const requiredItems = computed(() => checkItems.value.slice(0, 3));
+const nowItems = computed(() => checkItems.value.slice(3));
+
+const { engines, minerInfo } = useNativeMinerInfo();
+const engineStatusLabel = (status: string): string =>
+  status === 'supported'
+    ? t('check.engineStatus_supported')
+    : status === 'experimental'
+      ? t('check.engineStatus_experimental')
+      : t('check.engineStatus_unsupported');
+const engineItems = computed<CheckItem[]>(() =>
+  engines.value.map((engine) => ({
+    label: engine.name,
+    value: engineStatusLabel(engine.status),
+    status: !engine.abiSupported || engine.status === 'unsupported' ? 'warn' : 'pass',
+    detail: !engine.abiSupported
+      ? t('check.engineNoAbi')
+      : engine.installed
+        ? t('check.engineInstalled')
+        : t('check.engineNotInstalled'),
+    icon: 'developer_board'
+  }))
+);
+const statusLabel = (status: CheckItem['status']): string =>
+  ({
+    pass: t('check.statusPass'),
+    warn: t('check.statusWarn'),
+    fail: t('check.statusFail'),
+    unknown: t('check.statusUnknown')
+  })[status];
+const statusIcon = (status: CheckItem['status']): string =>
+  status === 'pass'
+    ? 'check_circle'
+    : status === 'fail'
+      ? 'error'
+      : status === 'unknown'
+        ? 'help'
+        : 'info';
+const background = [
+  { icon: 'battery_android_full', title: 'check.bgBatteryTitle', body: 'check.bgBatteryBody' },
+  { icon: 'notifications', title: 'check.bgNotifyTitle', body: 'check.bgNotifyBody' }
+];
+
 const warnings = computed(() =>
   checkItems.value.filter((item) => item.status === 'warn' || item.status === 'unknown')
 );
@@ -169,12 +214,17 @@ const failures = computed(() => checkItems.value.filter((item) => item.status ==
         </p>
       </div>
     </div>
-    <section class="surface">
+    <section class="surface" aria-labelledby="check-required">
       <div class="section-heading">
-        <h3>{{ device.model }}</h3>
-        <span class="supporting-label">{{ $t('check.local') }}</span>
+        <h3 id="check-required">{{ $t('check.groupRequired') }}</h3>
+        <span class="supporting-label">{{ device.model }}</span>
       </div>
-      <article v-for="item in checkItems" :key="item.label" class="check-row">
+      <article
+        v-for="item in requiredItems"
+        :key="item.label"
+        class="check-row"
+        :data-status="item.status"
+      >
         <MaterialIcon :name="item.icon" :size="21" />
         <div>
           <div class="check-label">
@@ -183,20 +233,75 @@ const failures = computed(() => checkItems.value.filter((item) => item.status ==
           </div>
           <p>{{ item.detail }}</p>
         </div>
-        <MaterialIcon
-          :name="
-            item.status === 'pass'
-              ? 'check_circle'
-              : item.status === 'fail'
-                ? 'error'
-                : item.status === 'unknown'
-                  ? 'help'
-                  : 'info'
-          "
-          :size="18"
-          :class="item.status === 'fail' ? 'danger-text' : 'text-app-muted'"
-        />
+        <span class="check-status" :class="{ 'danger-text': item.status === 'fail' }">
+          <MaterialIcon :name="statusIcon(item.status)" :size="18" />{{ statusLabel(item.status) }}
+        </span>
       </article>
+    </section>
+    <section class="surface" aria-labelledby="check-now">
+      <div class="section-heading">
+        <h3 id="check-now">{{ $t('check.groupNow') }}</h3>
+      </div>
+      <p class="section-copy">{{ $t('check.groupNowHint') }}</p>
+      <article
+        v-for="item in nowItems"
+        :key="item.label"
+        class="check-row"
+        :data-status="item.status"
+      >
+        <MaterialIcon :name="item.icon" :size="21" />
+        <div>
+          <div class="check-label">
+            <strong>{{ item.label }}</strong
+            ><span>{{ item.value }}</span>
+          </div>
+          <p>{{ item.detail }}</p>
+        </div>
+        <span class="check-status" :class="{ 'danger-text': item.status === 'fail' }">
+          <MaterialIcon :name="statusIcon(item.status)" :size="18" />{{ statusLabel(item.status) }}
+        </span>
+      </article>
+    </section>
+    <section class="surface" aria-labelledby="check-engine">
+      <div class="section-heading">
+        <h3 id="check-engine">{{ $t('check.groupEngine') }}</h3>
+        <span v-if="engineItems.length" class="supporting-label">{{
+          $t('check.architecture', { abi: minerInfo.abi })
+        }}</span>
+      </div>
+      <p v-if="!engineItems.length" class="section-copy">{{ $t('check.engineWeb') }}</p>
+      <article
+        v-for="item in engineItems"
+        :key="item.label"
+        class="check-row"
+        :data-status="item.status"
+      >
+        <MaterialIcon :name="item.icon" :size="21" />
+        <div>
+          <div class="check-label">
+            <strong>{{ item.label }}</strong
+            ><span>{{ item.value }}</span>
+          </div>
+          <p>{{ item.detail }}</p>
+        </div>
+        <span class="check-status" :class="{ 'danger-text': item.status === 'fail' }">
+          <MaterialIcon :name="statusIcon(item.status)" :size="18" />{{ statusLabel(item.status) }}
+        </span>
+      </article>
+    </section>
+    <section class="surface" aria-labelledby="check-background">
+      <div class="section-heading">
+        <h3 id="check-background">{{ $t('check.groupBackground') }}</h3>
+      </div>
+      <p class="section-copy">{{ $t('check.bgIntro') }}</p>
+      <article v-for="item in background" :key="item.title" class="check-row">
+        <MaterialIcon :name="item.icon" :size="21" />
+        <div>
+          <strong>{{ $t(item.title) }}</strong>
+          <p>{{ $t(item.body) }}</p>
+        </div>
+      </article>
+      <p class="section-copy">{{ $t('check.bgLimits') }}</p>
     </section>
     <p class="section-copy">
       {{ $t('check.privacy') }}

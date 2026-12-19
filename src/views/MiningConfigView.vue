@@ -204,6 +204,28 @@ const detectedThreadCount = computed(() =>
   )
 );
 const selectedProfileLabel = computed(() => t(`profile.${props.config.profile}`));
+const cpuLoadPercent = computed(() =>
+  Math.round((props.config.threadCount / detectedThreadCount.value) * 100)
+);
+const cpuImpactKey = computed(() =>
+  cpuLoadPercent.value <= 25
+    ? 'config.impactLight'
+    : cpuLoadPercent.value <= 50
+      ? 'config.impactModerate'
+      : 'config.impactHeavy'
+);
+const protectionSummary = computed(() =>
+  t('config.protectionSummary', {
+    temp:
+      props.config.thermalThreshold > 0
+        ? `${props.config.thermalThreshold} °C`
+        : t('config.limitOff'),
+    battery:
+      settings.batterySafety.stopBelowPercent > 0
+        ? `${settings.batterySafety.stopBelowPercent}%`
+        : t('config.limitOff')
+  })
+);
 const engineDescription = computed(
   () =>
     `${cpuHardwareName.value} · ${cpuClockLabel.value} · ${formatThreadCount(props.config.threadCount)}`
@@ -550,20 +572,25 @@ onBeforeUnmount(() => {
                 :error="validationVisible ? errorText(errors.port) : ''"
               />
             </div>
-            <ConfigInput
-              v-model="config.password"
-              :label="$t('config.password')"
-              type="password"
-              :supporting-text="$t('config.passwordHint')"
-              revealable
-            />
-            <ConfigSelect
-              :model-value="config.protocol"
-              :label="$t('config.protocol')"
-              :options="protocolSelectOptions"
-              @update:model-value="handleProtocolChange"
-            />
           </div>
+          <details class="cfg-details">
+            <summary>{{ $t('config.poolAdvanced') }}</summary>
+            <div class="cfg-split">
+              <ConfigInput
+                v-model="config.password"
+                :label="$t('config.password')"
+                type="password"
+                :supporting-text="$t('config.passwordHint')"
+                revealable
+              />
+              <ConfigSelect
+                :model-value="config.protocol"
+                :label="$t('config.protocol')"
+                :options="protocolSelectOptions"
+                @update:model-value="handleProtocolChange"
+              />
+            </div>
+          </details>
           <PoolConnectionTest :config="config" />
         </ConfigCard>
       </div>
@@ -599,6 +626,13 @@ onBeforeUnmount(() => {
             >
               <MaterialIcon name="add" :size="20" />
             </button>
+          </div>
+          <div class="cfg-load" role="status">
+            <div class="cfg-load-bar" aria-hidden="true">
+              <i :style="{ width: `${cpuLoadPercent}%` }" />
+            </div>
+            <strong>{{ $t('config.cpuLoad', { percent: cpuLoadPercent }) }}</strong>
+            <p>{{ $t(cpuImpactKey) }}</p>
           </div>
           <div class="cfg-subhead">
             <h4>{{ $t('config.powerProfile') }}</h4>
@@ -675,6 +709,9 @@ onBeforeUnmount(() => {
           :title="$t('config.protection')"
           :subtitle="$t('config.protectionSub')"
         >
+          <p class="cfg-summary">
+            <MaterialIcon name="shield" :size="18" />{{ protectionSummary }}
+          </p>
           <p class="section-copy">{{ $t('config.protectionCopy') }}</p>
           <ConfigInput
             v-model.number="config.maxDurationMinutes"

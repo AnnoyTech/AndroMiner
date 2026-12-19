@@ -2,7 +2,14 @@
 import MaterialIcon from './MaterialIcon.vue';
 
 export type AppTab =
-  'dashboard' | 'mining' | 'statistics' | 'device' | 'settings' | 'profiles' | 'help' | 'about';
+  | 'dashboard'
+  | 'mining'
+  | 'statistics'
+  | 'device'
+  | 'settings'
+  | 'profiles'
+  | 'help'
+  | 'about';
 
 interface NavItem {
   id: AppTab;
@@ -42,7 +49,7 @@ const secondaryItems: NavItem[] = [
       <button
         v-for="item in items"
         :key="item.id"
-        class="bottom-nav-button flex min-w-0 flex-col items-center justify-center gap-1.5 text-[0.75rem] font-medium md:min-h-[72px] md:text-[0.75rem]"
+        class="bottom-nav-button flex min-w-0 flex-col items-center justify-center gap-1.5 text-[0.75rem] font-medium max-[359px]:text-[0.6875rem] md:min-h-[72px] md:text-[0.75rem]"
         :class="{ 'bottom-nav-button-active': modelValue === item.id }"
         :aria-current="modelValue === item.id ? 'page' : undefined"
         type="button"
@@ -51,7 +58,7 @@ const secondaryItems: NavItem[] = [
         <span class="bottom-nav-icon grid h-8 w-14 place-items-center rounded-control md:w-12">
           <MaterialIcon :name="item.icon" :size="21" :filled="modelValue === item.id" />
         </span>
-        <span class="max-w-full break-words text-center">{{ $t(item.label) }}</span>
+        <span class="max-w-full truncate text-center">{{ $t(item.label) }}</span>
       </button>
     </div>
     <div

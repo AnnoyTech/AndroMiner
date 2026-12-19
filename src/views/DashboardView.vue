@@ -8,7 +8,7 @@ import RecentRunCard from '../components/RecentRunCard.vue';
 import { formatSensor, formatHashrate } from '../utils/miningTelemetry';
 import { maxTemperatureLimitC, validateMiningSetup } from '../utils/configValidation';
 import { useSettingsStore } from '../stores/settings';
-import { formatDate, formatDuration, t } from '../i18n';
+import { formatDate, formatDuration, formatNumber, t } from '../i18n';
 import type {
   DeviceTelemetry,
   MiningConfig,
@@ -163,6 +163,23 @@ const stateLabel = computed(
       'web-unavailable': t('dashboard.engineWeb')
     })[props.backendState]
 );
+// Runs that ended in the last day, summed for the at-a-glance strip. Speed is time-weighted.
+const recent = computed(() => {
+  const since = Date.now() - 86_400_000;
+  const runs = props.sessionHistory.filter((run) => Date.parse(run.endedAt) >= since);
+  const timed = runs.filter((run) => run.averageHashrate !== null && run.durationSeconds > 0);
+  const timedSeconds = timed.reduce((sum, run) => sum + run.durationSeconds, 0);
+  return {
+    runs: runs.length,
+    seconds: runs.reduce((sum, run) => sum + run.durationSeconds, 0),
+    accepted: runs.reduce((sum, run) => sum + run.acceptedShares, 0),
+    speed: timedSeconds
+      ? timed.reduce((sum, run) => sum + run.averageHashrate! * run.durationSeconds, 0) /
+        timedSeconds
+      : null
+  };
+});
+const lastRun = computed(() => props.sessionHistory[0]);
 const dateTime = (value: number | string): string =>
   formatDate(value, { dateStyle: 'medium', timeStyle: 'short' });
 const remove = () => {
@@ -275,6 +292,28 @@ useDialogFocus(
       <button class="hm-vitals-link text-button" @click="emit('device')">
         {{ $t('dashboard.allDevice') }}<MaterialIcon name="arrow_forward" :size="18" />
       </button>
+    </section>
+    <section v-if="recent.runs" class="open-section hm-glance" aria-labelledby="glance-title">
+      <h3 id="glance-title" class="eyebrow">{{ $t('dashboard.glanceTitle') }}</h3>
+      <div class="hm-vitals">
+        <article>
+          <span class="eyebrow">{{ $t('dashboard.glanceTime') }}</span>
+          <strong>{{ formatDuration(recent.seconds) }}</strong>
+        </article>
+        <article>
+          <span class="eyebrow">{{ $t('dashboard.glanceShares') }}</span>
+          <strong>{{ formatNumber(recent.accepted) }}</strong>
+        </article>
+        <article>
+          <span class="eyebrow">{{ $t('dashboard.glanceSpeed') }}</span>
+          <strong :data-unavailable="recent.speed === null">{{
+            recent.speed === null ? '—' : formatHashrate(recent.speed)
+          }}</strong>
+        </article>
+      </div>
+      <p v-if="lastRun?.endReason" class="hm-hint">
+        {{ $t('dashboard.glanceLastRun', { reason: lastRun.endReason }) }}
+      </p>
     </section>
     <section class="setup-surface open-section">
       <div class="section-heading">

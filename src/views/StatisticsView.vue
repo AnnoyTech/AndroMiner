@@ -121,6 +121,13 @@ async function copyExport() {
   }
 }
 const seconds = computed(() => runs.value.reduce((a, r) => a + r.durationSeconds, 0));
+const bestRun = computed(() =>
+  runs.value.reduce((best, run) => Math.max(best, run.averageHashrate ?? 0), 0)
+);
+// Average speed × time per run; an estimate, so it is labelled as one.
+const estimatedHashes = computed(() =>
+  runs.value.reduce((sum, run) => sum + (run.averageHashrate ?? 0) * run.durationSeconds, 0)
+);
 const dateTime = (value: number | string): string =>
   formatDate(value, { dateStyle: 'medium', timeStyle: 'short' });
 const removeRun = (run: MiningSessionHistoryItem) => {
@@ -169,7 +176,7 @@ useDialogFocus(
 
     <div class="flex flex-col gap-3 min-[480px]:flex-row min-[480px]:items-center md:col-span-2">
       <div
-        class="grid flex-1 grid-cols-3 gap-1 rounded-full bg-app-elevated p-1"
+        class="grid flex-1 grid-cols-3 gap-1 rounded-2xl bg-app-elevated p-1"
         role="group"
         :aria-label="$t('history.rangeLabel')"
       >
@@ -177,7 +184,7 @@ useDialogFocus(
           v-for="option in rangeOptions"
           :key="option.value"
           type="button"
-          class="min-h-10 min-w-0 truncate rounded-full px-2 text-[0.8125rem] font-semibold transition-colors duration-200"
+          class="min-h-10 min-w-0 truncate rounded-xl px-2text-[0.8125rem] font-semibold transition-colors duration-200"
           :class="range === option.value ? 'bg-app-on text-app-bg shadow-sm' : 'text-app-muted'"
           :aria-pressed="range === option.value"
           @click="range = option.value"
@@ -188,7 +195,7 @@ useDialogFocus(
       <div class="grid grid-cols-2 gap-2 min-[480px]:flex">
         <button
           type="button"
-          class="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-app-line px-4 text-sm font-semibold"
+          class="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-app-line px-4 text-sm font-semibold"
           @click="filterOpen = true"
         >
           <MaterialIcon name="tune" :size="20" />{{ $t('history.filters') }}
@@ -200,7 +207,7 @@ useDialogFocus(
         </button>
         <button
           type="button"
-          class="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-app-line px-4 text-sm font-semibold disabled:opacity-45"
+          class="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-app-line px-4 text-sm font-semibold disabled:opacity-45"
           :disabled="!runs.length"
           @click="openExport"
         >
@@ -210,7 +217,7 @@ useDialogFocus(
     </div>
 
     <section
-      class="min-w-0 rounded-[28px] border border-app-line bg-app-card bg-[radial-gradient(110%_80%_at_100%_0%,rgb(var(--color-app-green)/0.16),transparent_60%)] p-5 md:col-span-2 md:grid md:grid-cols-2 md:items-center md:gap-8"
+      class="min-w-0 rounded-[28px] border border-app-line bg-app-card p-5 md:col-span-2 md:grid md:grid-cols-2 md:items-center md:gap-8"
     >
       <div class="grid gap-2">
         <span class="eyebrow">{{
@@ -235,8 +242,8 @@ useDialogFocus(
         </p>
       </div>
       <dl class="mt-4 grid grid-cols-2 gap-2 md:mt-0" :aria-label="$t('history.totals')">
-        <div class="grid min-w-0 gap-1 rounded-2xl bg-app-elevated p-3.5">
-          <dt class="eyebrow">{{ $t('history.completed') }}</dt>
+        <div class="grid min-w-0 content-start gap-1 rounded-2xl bg-app-elevated p-3.5">
+          <dt class="eyebrow max-[359px]:min-h-[2.6em]">{{ $t('history.completed') }}</dt>
           <dd class="m-0 grid gap-0.5">
             <strong class="text-2xl font-semibold tracking-tight tabular-nums">{{
               formatNumber(runs.length)
@@ -246,8 +253,8 @@ useDialogFocus(
             }}</span>
           </dd>
         </div>
-        <div class="grid min-w-0 gap-1 rounded-2xl bg-app-elevated p-3.5">
-          <dt class="eyebrow">{{ $t('session.acceptedShares') }}</dt>
+        <div class="grid min-w-0 content-start gap-1 rounded-2xl bg-app-elevated p-3.5">
+          <dt class="eyebrow max-[359px]:min-h-[2.6em]">{{ $t('session.acceptedShares') }}</dt>
           <dd class="m-0 grid gap-0.5">
             <strong
               class="text-2xl font-semibold tracking-tight tabular-nums"
@@ -259,6 +266,24 @@ useDialogFocus(
                 ? $t('history.acceptance', { percent: ((accepted / shares) * 100).toFixed(1) })
                 : $t('history.noSharesYet')
             }}</span>
+          </dd>
+        </div>
+        <div class="grid min-w-0 content-start gap-1 rounded-2xl bg-app-elevated p-3.5">
+          <dt class="eyebrow max-[359px]:min-h-[2.6em]">{{ $t('history.bestRun') }}</dt>
+          <dd class="m-0 grid gap-0.5">
+            <strong class="text-2xl font-semibold tracking-tight tabular-nums">{{
+              bestRun ? formatHashrate(bestRun) : '—'
+            }}</strong>
+            <span class="text-xs text-app-muted">{{ $t('history.bestRunNote') }}</span>
+          </dd>
+        </div>
+        <div class="grid min-w-0 content-start gap-1 rounded-2xl bg-app-elevated p-3.5">
+          <dt class="eyebrow max-[359px]:min-h-[2.6em]">{{ $t('history.estHashes') }}</dt>
+          <dd class="m-0 grid gap-0.5">
+            <strong class="text-2xl font-semibold tracking-tight tabular-nums">{{
+              estimatedHashes ? formatNumber(estimatedHashes, { notation: 'compact' }) : '—'
+            }}</strong>
+            <span class="text-xs text-app-muted">{{ $t('history.estHashesNote') }}</span>
           </dd>
         </div>
       </dl>
@@ -280,7 +305,7 @@ useDialogFocus(
         <span
           v-for="bar in trend.bars"
           :key="bar.id"
-          class="bar-rise max-w-7 min-w-0 flex-1 origin-bottom rounded-t-lg rounded-b-[3px] bg-gradient-to-t from-app-green/35 to-app-green opacity-60 last:opacity-100"
+          class="bar-rise max-w-7 min-w-0 flex-1 origin-bottom rounded-t-md rounded-b-[2px] bg-app-green opacity-50 last:opacity-100"
           :style="{ height: `${bar.height * 100}%` }"
           :title="bar.label"
         />
