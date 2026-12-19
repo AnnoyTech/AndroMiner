@@ -10,7 +10,7 @@ import { countryFlag } from '../../../src/utils/countryFlag';
 import type { Breakdown, PublicStats } from './types';
 
 const endpoint = String(import.meta.env.VITE_TELEMETRY_ENDPOINT || '').replace(/\/+$/, '');
-const repoUrl = 'https://github.com/Stawa/AndroMiner';
+const repoUrl = 'https://github.com/AnnoyTech/AndroMiner';
 
 const stats = ref<PublicStats | null>(null);
 const failed = ref(false);

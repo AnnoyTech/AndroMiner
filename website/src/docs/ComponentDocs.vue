@@ -70,7 +70,7 @@ const usage = (doc: Doc): string => {
     <dl class="meta">
       <dt>Source</dt>
       <dd>
-        <a :href="`https://github.com/Stawa/AndroMiner/blob/main/${doc.source}`"
+        <a :href="`https://github.com/AnnoyTech/AndroMiner/blob/main/${doc.source}`"
           ><code>{{ doc.source }}</code></a
         >
       </dd>

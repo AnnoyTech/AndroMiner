@@ -39,7 +39,7 @@ const firstRun = ['coin', 'pool', 'gentle', 'watch'];
     </section>
     <a
       class="outline-button"
-      href="https://github.com/Stawa/AndroMiner"
+      href="https://github.com/AnnoyTech/AndroMiner"
       target="_blank"
       rel="noopener noreferrer"
       ><MaterialIcon name="code" :size="20" />{{ $t('help.project')

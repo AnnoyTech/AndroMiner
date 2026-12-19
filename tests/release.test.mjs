@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { parseRelease } from '../website/src/site/release.ts';
 
-const base = 'https://github.com/Stawa/AndroMiner/releases/download/v1.0.0/';
+const base = 'https://github.com/AnnoyTech/AndroMiner/releases/download/v1.0.0/';
 const sha = (c) => c.repeat(64);
 const asset = (name, extra = {}) => ({
   name,

@@ -6,7 +6,7 @@ AndroMiner is MIT-licensed application code that drives GPL-3.0 miners. Contribu
 
 1. Read the [introduction](/docs/getting-started/introduction) and [architecture](/docs/architecture/application-architecture).
 2. Set up the [development environment](/docs/getting-started/development-setup).
-3. Look through [open issues](https://github.com/Stawa/AndroMiner/issues). For anything larger than a small fix, open an issue first so the approach can be agreed.
+3. Look through [open issues](https://github.com/AnnoyTech/AndroMiner/issues). For anything larger than a small fix, open an issue first so the approach can be agreed.
 
 ## Ground rules
 
@@ -18,7 +18,7 @@ AndroMiner is MIT-licensed application code that drives GPL-3.0 miners. Contribu
 ## Workflow
 
 ```bash
-git clone https://github.com/Stawa/AndroMiner.git
+git clone https://github.com/AnnoyTech/AndroMiner.git
 cd AndroMiner
 bun install --frozen-lockfile
 git switch -c my-change
@@ -29,7 +29,7 @@ Open a pull request against `main`. See [Pull requests](/docs/contributing/pull-
 
 ## Reporting a bug
 
-Open an issue at [github.com/Stawa/AndroMiner/issues](https://github.com/Stawa/AndroMiner/issues) with:
+Open an issue at [github.com/AnnoyTech/AndroMiner/issues](https://github.com/AnnoyTech/AndroMiner/issues) with:
 
 - App version and APK variant (TLS, No-TLS or Download), from **About**.
 - Phone model, Android version and the installed engine shown in **About → Installed mining engine**.

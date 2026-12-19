@@ -11,7 +11,7 @@ set -euo pipefail
 
 commit="${1:?Usage: print-engine-pins.sh COMMIT (40-character hash of the miner-builder branch)}"
 [[ "$commit" =~ ^[0-9a-f]{40}$ ]] || { echo "COMMIT must be a full 40-character hash." >&2; exit 1; }
-base="https://raw.githubusercontent.com/Stawa/AndroMiner/$commit"
+base="https://raw.githubusercontent.com/AnnoyTech/AndroMiner/$commit"
 work="$(mktemp -d)"
 trap 'rm -rf "$work"' EXIT
 

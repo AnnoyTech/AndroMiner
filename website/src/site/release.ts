@@ -26,7 +26,7 @@ interface GitHubAsset {
   browser_download_url?: unknown;
 }
 
-export const latestReleaseUrl = 'https://api.github.com/repos/Stawa/AndroMiner/releases/latest';
+export const latestReleaseUrl = 'https://api.github.com/repos/AnnoyTech/AndroMiner/releases/latest';
 
 const apkPattern = /^androminer-(download|tls|notls)-.+\.apk$/i;
 const hex64 = /^[0-9a-f]{64}$/i;
@@ -55,7 +55,7 @@ export const parseRelease = (raw: unknown): ReleaseInfo => {
     if (
       !match ||
       typeof url !== 'string' ||
-      !url.startsWith('https://github.com/Stawa/AndroMiner/')
+      !url.startsWith('https://github.com/AnnoyTech/AndroMiner/')
     )
       continue;
     const digest =

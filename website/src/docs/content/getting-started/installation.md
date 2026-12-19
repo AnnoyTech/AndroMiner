@@ -1,6 +1,6 @@
 # Installation
 
-Get an APK from [GitHub Releases](https://github.com/Stawa/AndroMiner/releases), open it on your phone, and allow installation from that source if Android asks. The [download section](/#download) on the home page shows the latest release with sizes and checksums.
+Get an APK from [GitHub Releases](https://github.com/AnnoyTech/AndroMiner/releases), open it on your phone, and allow installation from that source if Android asks. The [download section](/#download) on the home page shows the latest release with sizes and checksums.
 
 ## Choose a variant
 

@@ -381,7 +381,7 @@ onBeforeUnmount(() => {
         <p v-if="page.markdown" class="mt-10 text-sm text-muted">
           <a
             class="underline"
-            :href="`https://github.com/Stawa/AndroMiner/blob/main/website/src/docs/content/${page.slug}.md`"
+            :href="`https://github.com/AnnoyTech/AndroMiner/blob/main/website/src/docs/content/${page.slug}.md`"
             >Edit this page on GitHub</a
           >
         </p>

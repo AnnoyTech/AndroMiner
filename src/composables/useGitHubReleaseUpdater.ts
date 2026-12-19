@@ -25,7 +25,7 @@ interface CheckForUpdatesOptions {
   minIntervalMs?: number;
 }
 
-const githubLatestReleaseUrl = 'https://api.github.com/repos/Stawa/AndroMiner/releases/latest';
+const githubLatestReleaseUrl = 'https://api.github.com/repos/AnnoyTech/AndroMiner/releases/latest';
 const nativePlatform = Capacitor.isNativePlatform();
 const {
   displayVersion: currentVersionDisplay,

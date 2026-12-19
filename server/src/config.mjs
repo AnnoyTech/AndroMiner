@@ -29,7 +29,7 @@ export const loadConfig = (env = process.env) => ({
   // Set only behind a trusted reverse proxy, e.g. CLIENT_IP_HEADER=cf-connecting-ip.
   clientIpHeader: (env.CLIENT_IP_HEADER || '').toLowerCase(),
   corsOrigin: env.CORS_ORIGIN || '*',
-  githubRepo: env.GITHUB_REPO === undefined ? 'Stawa/AndroMiner' : env.GITHUB_REPO,
+  githubRepo: env.GITHUB_REPO === undefined ? 'AnnoyTech/AndroMiner' : env.GITHUB_REPO,
   githubToken: env.GITHUB_TOKEN || '',
   githubCacheSeconds: int(env, 'GITHUB_CACHE_SECONDS', 3600, 60, 86400)
 });
