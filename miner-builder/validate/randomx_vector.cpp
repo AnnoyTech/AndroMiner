@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Links against XMRig's own objects and headers, so it is a GPL work, not covered by the repository's MIT LICENSE.
 // Computes one RandomX (rx/0) hash through XMRig's own interpreter + light-mode cache and prints it.
 // Linked against the objects of an XMRig build (see validate-armv7-qemu.sh), so the exact code paths
 // of that build are exercised. Software AES, no JIT: the configuration used on armeabi-v7a.

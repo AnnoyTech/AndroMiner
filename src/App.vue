@@ -434,8 +434,8 @@ const isMiningConfig = (value: unknown): value is MiningConfig => {
   return (
     Boolean(
       candidate.coin &&
-        typeof candidate.coin.id === 'string' &&
-        typeof candidate.coin.symbol === 'string'
+      typeof candidate.coin.id === 'string' &&
+      typeof candidate.coin.symbol === 'string'
     ) &&
     ['walletAddress', 'poolUrl', 'workerName', 'password', 'algorithm', 'protocol'].every(
       (key) => typeof candidate[key as keyof MiningConfig] === 'string'

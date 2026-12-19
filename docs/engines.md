@@ -44,7 +44,7 @@ WITH_TLS=ON miner-builder/build-all-engines.sh     # every engine, every ABI, in
 - `SKIP_OPENSSL_BUILD=1` reuses a prebuilt OpenSSL (its Android build needs Linux).
 - Stripped sizes: XMRigCC 2.0 MB (arm64) / 5 MB (ARMv7), XLArig 1.4 MB / 4.7 MB. XMRig's arm64 binary is the 31.7 MB unstripped build; the 7 MB release build was never benchmarked, so it wasn't swapped in.
 
-`build-xmrig-android.sh` patches upstream with `perl -pi`: link `dl` instead of `pthread rt dl log`; `if (WIN32)` → `AND NOT ANDROID`; a `const_cast` for OpenSSL 4 in `TlsGen.cpp`; donate level default and minimum 0 (the app exposes it as a setting). A pattern that stops matching fails silently, so check `git diff` in `miner-builder/work/src/<engine>` after bumping a tag.
+`build-xmrig-android.sh` applies the patches in [`miner-builder/patches/<engine>`](../miner-builder/patches/README.md) with `git apply`: Android CMake adjustments, a `const_cast` for OpenSSL 4 in `TlsGen.cpp`, and donate level default and minimum 0 (the app exposes it as a setting). A patch that stops applying fails the build, so after bumping a tag, re-make it against the new tag. Each release attaches the engine source (`androminer-engine-source-<tag>.tar.gz`): GPL-3.0 requires it for the exact binaries.
 
 ## Release and downloads
 
@@ -87,7 +87,61 @@ The first script checks the file hash, load and version, runs a benchmark if the
 | Runs on a device, gets accepted shares     | arm64 only     | **not tested** | **not tested** |
 | Throttle verified on hardware              | **not tested** | **not tested** | **not tested** |
 
-No hashrate, power or thermal benchmarks have been recorded for any engine or ABI.
+## Benchmark campaign
+
+```bash
+ADB=/path/to/adb bash miner-builder/bench/campaign.sh                 # all phases
+ADB=/path/to/adb PHASES="0 1" ROUNDS=3 bash miner-builder/bench/campaign.sh
+```
+
+Prepare the phone first: unplug it (connect adb over Wi-Fi), close other apps, force-stop AndroMiner and let it cool. The campaign refuses to start a run while the phone is plugged in or charging, below `MIN_BATT` (30%) or above `MAX_TEMP` (44.0 °C, the app's highest preset limit). A full run takes several hours, longer than one battery charge, so run the phases in separate sessions with `PHASES`. Every row lands in `miner-builder/bench/results/results.csv`.
+
+| Phase | What it measures                                                                                                                                        |
+| ----- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 0     | Max frequency per core, cpusets, THP, memory and the busiest processes (`results/env.txt`)                                                              |
+| 1     | 1, 2, 3, 4, 6, 8 threads on the Android scheduler                                                                                                       |
+| 2     | Big-only and little-only through `taskset` (how the app applies affinity), plus big-only and big + 2 little through XMRig's per-thread `--cpu-affinity` |
+| 3     | The best thread count with and without `--cpu-priority=0`, the app's default "low" priority, which XMRig runs as `SCHED_IDLE`                           |
+| 4     | Every build at the best thread count                                                                                                                    |
+| 5     | 10-minute sustained windows                                                                                                                             |
+
+Each configuration runs `ROUNDS` times (default 3), interleaved, so thermal drift spreads across configurations. Every run uses the same offline `--bench` (fixed seed, no pool), XMRig's default RandomX settings, a cooldown to `COOL_MAX` (40.0 °C in the campaign), 40 s of warm-up after the dataset is ready, then a 120 s window (600 s in phase 5). Only `--threads`, `TASKSET` and the extra arguments of a phase differ, and the row records them.
+
+Each row also records:
+
+- CPU load: busy cores in the 5 s before launch (`idle_busy_cores`), and other processes' CPU during the run (`other_load_cores`)
+- placement, measured three separate ways: the requested mask (`taskset`, `extra_args`), what the kernel allows the miner (`allowed_cpus`, which includes cpuset limits), and where its running threads actually were (`thread_cpu_samples`, `cpu:count`, sampled every 5 s)
+- per-core average, minimum and maximum frequency; minimum below maximum shows throttling
+- peak battery temperature and the worst Android thermal status
+- power, two ways (see below)
+- plugged-in and charging state
+- a `top` snapshot taken mid-run
+
+Every run writes exactly one row, and that row's `quality` says whether it can be used:
+
+| Quality        | Meaning                                                                                  |
+| -------------- | ---------------------------------------------------------------------------------------- |
+| `ok`           | Usable for comparisons                                                                   |
+| `unstable`     | 10 s samples vary by more than 10%                                                       |
+| `short`        | Fewer hashrate samples than the window should hold                                       |
+| `contended`    | Other load above `IDLE_MAX` (0.30 cores), or load unreadable                             |
+| `warm`         | The cooldown timed out (`COOL_WAIT`, 15 min)                                             |
+| `charging`     | Plugged in or charging at the start or end                                               |
+| `thermal_stop` | Battery above `MAX_TEMP`, Android thermal status severe (≥ 3), or temperature unreadable |
+| `battery_stop` | Battery below `MIN_BATT`                                                                 |
+| `failed`       | The miner never started or exited, or the script failed; `note` says why                 |
+
+Only `ok` rows are used to pick the best thread count, and a thread count needs at least two of them. Without that, phases 3–5 stop instead of guessing; `BEST_THREADS=N` overrides on purpose. A value that couldn't be read is left blank, never written as 0.
+
+The harness only reads sysfs. It never changes governors or limits. The bench miner runs outside the app, so the app's protections don't cover it. The script applies the same stops during the run, and kills the miner whenever it exits.
+
+**Power.** `watts_coarse` comes from the battery charge counter: µAh (Android's `BATTERY_PROPERTY_CHARGE_COUNTER`) × 3.6×10⁻³ C/µAh × the mean `dumpsys` voltage (mV ÷ 1000), divided by the window. The counter moves in steps of about 27 mAh on the SM7635, and a 120 s run at 4 W draws only about 34 mAh, so the coarse figure is reliable only on the 600 s runs (about ±16%). `watts_sampled` is the mean of |`current_now`| (µA) × `voltage_now` (µV) ÷ 10¹², the Linux power-supply units. `power_ratio` = sampled ÷ coarse. Check it on the phase-5 runs before using any H/W figure:
+
+- **0.7–1.3:** the units are correct.
+- **About 0.001:** this kernel reports mA. Multiply `watts_sampled` by 1000.
+- **About 1000:** this kernel reports nA. Divide `watts_sampled` by 1000.
+
+The miner in the app runs inside the app's cpuset, and Android shrinks that set when the app is in the background. The app logs `Miner may run on CPUs …` at start and whenever that set changes, so the log shows when backgrounding confines mining to fewer cores.
 
 ## Next steps
 
