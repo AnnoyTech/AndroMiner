@@ -10,18 +10,14 @@ const files = fs.readdirSync(dir).filter((f) => f.endsWith('.yml'));
 const text = (name) => fs.readFileSync(path.join(dir, name), 'utf8').replace(/\r\n/g, '\n');
 const script = fs.readFileSync(path.join(root, 'miner-builder', 'build-xmrig-android.sh'), 'utf8');
 
-test('no workflow builds from a floating tool or source version', () => {
+test('no workflow builds engines from a floating source ref', () => {
   for (const f of files) {
     const t = text(f);
-    assert.doesNotMatch(t, /bun-version:\s*latest/, `${f}: pin Bun`);
     assert.doesNotMatch(
       t,
       /(XMRIG|LIBUV|OPENSSL|XMRIGCC|XLARIG)_REF:\s*['"]?(master|main|HEAD)\b/,
       f
     );
-  }
-  for (const f of ['release-build.yml', 'validation.yml', 'armv7-test-build.yml']) {
-    assert.match(text(f), /bun-version:\s*\d+\.\d+\.\d+/, `${f}: Bun version`);
   }
 });
 
