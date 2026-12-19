@@ -206,6 +206,9 @@ test('repository links use the canonical repository', () => {
   const stale = tracked.filter(
     (f) =>
       !f.startsWith('android/app/src/main/assets/') &&
+      // These two name the old repository on purpose (the audit's L4 note, this search string).
+      f !== 'LICENSING_AUDIT.md' &&
+      f !== 'tests/licenses.test.mjs' &&
       /\.(md|ts|vue|mjs|java|sh|ps1|html|yml|json|env\.example)$/.test(f) &&
       fs.existsSync(path.join(root, f)) &&
       read(f).includes('Stawa/AndroMiner')
