@@ -67,7 +67,9 @@ Releases are listed with the notice files, engine and NDK each one used. `THIRD_
 
 ### High
 
-**H1. Coin logos (Potential legal risk; provenance Unverified).**
+#### H1. Coin logos
+
+Potential legal risk; provenance Unverified.
 
 - Files: `src/assets/coins/{ccx,gspc,rtm,wow,xla,xmr,yerb,zeph}.png`, listed in `src/assets/coins/sources.json`. Salvium and Tari have no logo.
 - Source claimed: `https://static.coinpaprika.com/coin/<id>/logo.png`.

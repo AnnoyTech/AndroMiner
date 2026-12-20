@@ -505,7 +505,7 @@ Versions are the installed package versions. Verbatim texts are in [public/licen
 - License: not licensed to AndroMiner
 - Source: [src/assets/coins/sources.json](src/assets/coins/sources.json)
 - License file: none
-- Notes: Trademarks of their projects, shown only to identify a coin; no endorsement is implied. The redistribution terms are unresolved; see LICENSING_AUDIT.md (H1).
+- Notes: Project trademarks, used only to identify coins; no endorsement implied. Redistribution terms unresolved: [audit H1](LICENSING_AUDIT.md#h1-coin-logos).
 
 ## Project website (not in the APK)
 

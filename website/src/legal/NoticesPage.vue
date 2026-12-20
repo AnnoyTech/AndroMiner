@@ -4,6 +4,12 @@ import notices from '../../../THIRD_PARTY_NOTICES.md?raw';
 import { parseNotices } from './notices';
 
 const repo = 'https://github.com/AnnoyTech/AndroMiner/blob/main';
+
+/** Notes may end in one markdown link to a repo file; the page shows it as a real link. */
+function noteParts(notes: string): { text: string; link?: { label: string; href: string } } {
+  const m = notes.match(/^(.*?)\s*\[([^\]]+)\]\(([^)]+)\)\.?$/);
+  return m ? { text: m[1]!, link: { label: m[2]!, href: m[3]! } } : { text: notes };
+}
 const groups = parseNotices(notices);
 const all = groups.flatMap((g) => g.notices);
 
@@ -146,9 +152,16 @@ const host = (url: string): string => new URL(url).hostname.replace(/^www\./, ''
                   <span v-if="n.terms === 'multiple'" class="block text-[.8125rem] text-muted"
                     >Includes an exception or more than one term: read the license file</span
                   >
-                  <span v-else-if="n.terms === 'custom'" class="block text-[.8125rem] text-muted">{{
-                    n.notes
-                  }}</span>
+                  <span v-else-if="n.terms === 'custom'" class="block text-[.8125rem] text-muted">
+                    {{ noteParts(n.notes).text }}
+                    <a
+                      v-if="noteParts(n.notes).link"
+                      class="notice-link"
+                      :href="`${repo}/${noteParts(n.notes).link!.href}`"
+                      rel="noopener"
+                      >{{ noteParts(n.notes).link!.label }}</a
+                    ></span
+                  >
                 </div>
               </td>
               <td data-label="Links" class="text-[.9375rem]">
